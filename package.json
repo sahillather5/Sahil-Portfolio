@@ -1,0 +1,22 @@
+{
+  "name": "sahil-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sahil Kumar - Creative Developer & Cybersecurity Portfolio",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve": "node server.js",
+    "preview": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "threejs",
+    "gsap",
+    "webgl",
+    "cybersecurity",
+    "sahil-kumar"
+  ],
+  "author": "Sahil Kumar",
+  "license": "ISC"
+}

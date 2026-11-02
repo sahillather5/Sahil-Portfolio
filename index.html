@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Basic -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>Sahil Kumar | Website Designer, Developer & Cybersecurity Enthusiast</title>
+  <meta property="og:image:alt" content="Sahil Kumar Portfolio Preview">
+  <meta name="description" content="Sahil Kumar — Designing digital experiences. Building meaningful solutions. Exploring what's possible. Website Designer, Developer, UI/UX Designer, and Cybersecurity Enthusiast.">
+  <meta name="keywords" content="Sahil Kumar, Portfolio, Website Designer, Developer, UI UX Designer, Cybersecurity, Cyber Security Enthusiast, Detection Engineering, Three.js, GSAP, WebGL, Creative Developer">
+  <meta name="author" content="Sahil Kumar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0D0D0D">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://sahilkumar.dev/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sahil Kumar">
+  <meta property="og:title" content="Sahil Kumar | Website Designer, Developer & Cybersecurity Enthusiast">
+  <meta property="og:description" content="Where creativity meets logic, and ideas become experiences. Designing digital experiences. Building meaningful solutions. Exploring what's possible.">
+  <meta property="og:url" content="https://sahilkumar.dev/">
+  <meta property="og:image" content="./assets/hero-sahil-shadow.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sahil Kumar | Website Designer, Developer & Cybersecurity Enthusiast">
+  <meta name="twitter:description" content="Where creativity meets logic, and ideas become experiences. Designing digital experiences. Building meaningful solutions. Exploring what's possible.">
+  <meta name="twitter:image" content="./assets/hero-sahil-shadow.webp">
+
+  <!-- Fonts Preload -->
+  <link rel="preload" href="./assets/StackSansHeadline-ExtraLight-DrnyAU8g.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/StackSansHeadline-Regular-ud1Ia6Hx.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/ruthie-BmbrwlET.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230D0D0D'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-size='48' font-weight='900' fill='%23ff1f1f'%3ESK%3C/text%3E%3C/svg%3E">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sahil Kumar",
+    "email": "sahil548sk@gmail.com",
+    "jobTitle": "Website Designer, Developer & Cybersecurity Enthusiast",
+    "description": "Designing digital experiences. Building meaningful solutions. Exploring what's possible.",
+    "sameAs": [
+      "https://www.linkedin.com/in/sahil-kumar-a05384318/",
+      "https://github.com/sahillather5"
+    ],
+    "knowsAbout": [
+      "Website Design",
+      "Web Development",
+      "UI/UX Design",
+      "Cybersecurity",
+      "Security Engineering",
+      "SIEM Fundamentals",
+      "Behavioural Anomaly Detection",
+      "Three.js",
+      "GSAP",
+      "Java",
+      "Frontend Development"
+    ]
+  }
+  </script>
+
+  <script type="module" crossorigin src="./assets/index-BXnpqJiu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CLJlWOw8.css">
+
+  <script>
+    // Instant cursor tracking so cursor is 100% visible and follows pointer immediately across all screens
+    (function() {
+      let cur = null;
+      function updateCursor(e) {
+        if (!cur) cur = document.querySelector('.custom-cursor');
+        if (cur) {
+          cur.style.setProperty('left', e.clientX + 'px', 'important');
+          cur.style.setProperty('top', e.clientY + 'px', 'important');
+          cur.style.setProperty('opacity', '1', 'important');
+          cur.style.setProperty('visibility', 'visible', 'important');
+          cur.style.setProperty('display', 'block', 'important');
+        }
+      }
+      window.addEventListener('mousemove', updateCursor, { passive: true, capture: true });
+      window.addEventListener('pointermove', updateCursor, { passive: true, capture: true });
+      window.addEventListener('mouseenter', () => { if (cur) cur.style.setProperty('opacity', '1', 'important'); }, { capture: true });
+      window.addEventListener('mouseleave', () => { if (cur) cur.style.setProperty('opacity', '0', 'important'); }, { capture: true });
+    })();
+  </script>
+
+  <style>
+    /* Hero Corner Audio Toggle Button */
+    .audio-toggle-btn {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      background: rgba(13, 13, 13, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 31, 31, 0.55);
+      border-radius: 999px;
+      cursor: pointer;
+      color: #fff;
+      font-family: 'regular-font', sans-serif, system-ui;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 31, 31, 0.25);
+      outline: none;
+      user-select: none;
+    }
+    .audio-toggle-btn:hover {
+      background: rgba(255, 31, 31, 0.18);
+      border-color: #ff1f1f;
+      box-shadow: 0 4px 28px rgba(255, 31, 31, 0.55), inset 0 0 12px rgba(255, 31, 31, 0.2);
+      transform: translateY(-2px);
+    }
+    .audio-toggle-btn.is-playing {
+      border-color: #ff1f1f;
+      background: rgba(255, 31, 31, 0.15);
+      box-shadow: 0 0 25px rgba(255, 31, 31, 0.55), inset 0 0 15px rgba(255, 31, 31, 0.25);
+    }
+    .audio-eq-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+      width: 16px;
+    }
+    .eq-bar {
+      width: 2.5px;
+      background: #ff1f1f;
+      border-radius: 1px;
+      height: 3px;
+      transition: height 0.2s ease;
+    }
+    .audio-toggle-btn.is-playing .bar-1 {
+      animation: eqAnim1 0.7s infinite ease-in-out alternate;
+    }
+    .audio-toggle-btn.is-playing .bar-2 {
+      animation: eqAnim2 0.5s infinite ease-in-out alternate 0.15s;
+    }
+    .audio-toggle-btn.is-playing .bar-3 {
+      animation: eqAnim3 0.8s infinite ease-in-out alternate 0.3s;
+    }
+    .audio-toggle-btn.is-playing .bar-4 {
+      animation: eqAnim4 0.6s infinite ease-in-out alternate 0.1s;
+    }
+    @keyframes eqAnim1 { 0% { height: 3px; } 100% { height: 13px; } }
+    @keyframes eqAnim2 { 0% { height: 4px; } 100% { height: 14px; } }
+    @keyframes eqAnim3 { 0% { height: 2px; } 100% { height: 11px; } }
+    @keyframes eqAnim4 { 0% { height: 5px; } 100% { height: 13px; } }
+
+    /* Desktop Navigation placement under Audio Corner Button */
+    @media (min-width: 769px) {
+      nav {
+        top: 76px !important;
+        right: 28px !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .audio-toggle-btn {
+        top: 20px;
+        right: 85px;
+        padding: 7px 14px;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* Complete elimination of default system/laptop cursor so only red portfolio cursor is visible */
+    html, body, *, *::before, *::after, a, button, input, select, textarea, canvas, iframe {
+      cursor: none !important;
+    }
+
+    /* Custom Cursor: Accurate pointer head alignment so clicks register exactly from cursor tip */
+    .custom-cursor {
+      position: fixed !important;
+      pointer-events: none !important;
+      z-index: 2147483647 !important;
+      width: 44px !important;
+      height: 44px !important;
+      opacity: 0;
+      display: block !important;
+      transform: translate(-35.2%, -26.6%) !important;
+      will-change: left, top;
+      transition: opacity 0.15s ease;
+    }
+    .custom-cursor img {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      transform: none !important;
+      object-fit: contain !important;
+      pointer-events: none !important;
+      filter: drop-shadow(0 0 8px rgba(255, 31, 31, 0.75));
+    }
+    /* Completely prevent overlapping of services words before and during scroll */
+    .services-change-1 {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .services-change-1 .word1 {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .services-change-1 .word1 span,
+    .expertise-set .points span {
+      opacity: 0;
+      transform: translateY(120%);
+    }
+    .expertise-set {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @media (max-width: 800px) {
+      .custom-cursor {
+        display: block !important;
+      }
+    }
+
+    /* Loading Screen interactivity */
+    .site-pre-loader {
+      user-select: none;
+    }
+    .site-pre-loader:after {
+      pointer-events: none !important;
+    }
+    #loader-canvas {
+      pointer-events: none !important;
+    }
+    .site-pre-loader .sound-follow {
+      pointer-events: none !important;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: rgba(255, 255, 255, 0.7);
+      text-shadow: 0 0 12px rgba(255, 31, 31, 0.6);
+      transition: color 0.3s ease;
+    }
+    .site-pre-loader:hover .sound-follow {
+      color: #ff3333;
+      text-shadow: 0 0 20px rgba(255, 31, 31, 0.9);
+    }
+    .site-pre-loader .number-count {
+      pointer-events: none !important;
+    }
+
+    /* Hero Face Shadowitic Styling */
+    .face-image {
+      filter: brightness(1) contrast(1.08) !important;
+      transition: filter 0.5s ease;
+    }
+
+    /* Project card styling */
+    .step img {
+      border-radius: 12px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 31, 31, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+      object-fit: cover;
+    }
+    .step:hover img {
+      border-color: rgba(255, 31, 31, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 31, 31, 0.35);
+    }
+    .image-hero-side img,
+    .image-bg-hero img {
+      object-fit: cover;
+    }
+    .cards-blogs .image-blog img {
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cards-blogs .card-1:hover .image-blog img {
+      transform: scale(1.05);
+    }
+      /* Hero Marquee No-Overlap Rules */
+    .scrolling-text .rail {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+    }
+    .scrolling-text .rail h4 {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      display: inline-block !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Audio Control Button -->
+  <button id="audioToggleBtn" class="audio-toggle-btn" aria-label="Toggle Stranger Things Sound" title="Toggle Stranger Things Theme Audio">
+    <span class="audio-eq-icon">
+      <span class="eq-bar bar-1"></span>
+      <span class="eq-bar bar-2"></span>
+      <span class="eq-bar bar-3"></span>
+      <span class="eq-bar bar-4"></span>
+    </span>
+    <span class="audio-btn-text">PLAY AUDIO</span>
+  </button>
+
+  <div class="cta-connect">
+    <div class="icon">
+      <img src="./assets/hero-sahil-shadow.webp" alt="Sahil Kumar">
+    </div>
+    <div class="text-mask">
+      <div class="live">
+        <div class="dots"></div>
+        ONLINE
+      </div>
+      <div class="text-mask">
+        <div class="live-2">Let's Connect</div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="fluid2"></canvas>
+
+  <div class="menu-2-bar">
+    <div class="line-m line-1"></div>
+    <div class="line-m line-2"></div>
+  </div>
+
+  <div class="navigation-menu">
+    <div class="bars-overlays">
+      <div class="bar-bgs"></div>
+      <div class="bar-bgs"></div>
+      <div class="bar-bgs"></div>
+      <div class="bar-bgs"></div>
+      <div class="bar-bgs"></div>
+    </div>
+    <div class="menu-navigate-scroll">
+      <a href="#home"> HOME <div class="plus-rotates"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e"></div></a>
+      <a href="#about"> ABOUT <div class="plus-rotates"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e"></div></a>
+      <a href="#services"> SERVICES <div class="plus-rotates"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e"></div></a>
+      <a href="#work"> WORK <div class="plus-rotates"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e"></div></a>
+      <a href="#blog"> BLOG <div class="plus-rotates"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e"></div></a>
+      <a href="#contact"> CONTACT <div class="plus-rotates"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e"></div></a>
+    </div>
+    <div class="bottom-contact-ctas">
+      <div class="head-cta">
+        <p>MY E-MAIL</p>
+        <span class="gapss-1">
+          <a href="mailto:sahil548sk@gmail.com?subject=Hi%20Sahil%20Kumar&body=Hi%20Sahil,%0A%0AI%20have%20an%20idea%20I'd%20like%20to%20discuss%20with%20you.%0A%0A" class="mailss">
+            sahil548sk@gmail.com
+          </a>
+        </span>
+      </div>
+      <div class="head-cta">
+        <p>CONNECT</p>
+        <span class="gapss">
+          <a href="https://www.linkedin.com/in/sahil-kumar-a05384318/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="https://github.com/sahillather5" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="mailto:sahil548sk@gmail.com">EMAIL</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sound-wave">
+    <!-- Equalizer bars generated dynamically by JS -->
+  </div>
+  <div class="sound-follow">CLICK TO TOGGLE SOUND</div>
+
+  <div class="modal-contact-us">
+    <div class="close-sidebar-contact">
+      <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" fill="none">
+        <path d="M1.29074 23L0 21.7093L10.2093 11.5L0 1.29074L1.29074 0L11.5 10.2093L21.7093 0L23 1.29074L12.7907 11.5L23 21.7093L21.7093 23L11.5 12.7907L1.29074 23Z" fill="#E6E6E6" />
+      </svg>
+    </div>
+
+    <h1>GET IN <span class="fancy">TOUCH</span></h1>
+    <img src="./assets/contact-us-bg-_S1DUN49.webp" alt="contact-us-bg" loading="lazy" decoding="async" width="1200" height="800">
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="92477dad-e412-494b-8996-f561db233348">
+      <input type="text" name="name" placeholder="Your Good Name" required>
+      <input type="tel" name="phone" placeholder="Your Number" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" class="textarea" placeholder="Please type your message or project idea here!" required></textarea>
+      <input type="submit" value="Submit" class="cta-submit">
+    </form>
+  </div>
+
+  <div class="logo-3d">
+    <div class="logo-card">
+      <img class="front" src="./assets/logo-m-D6UUDeXR.png" alt="logo">
+      <img class="back" src="./assets/logo-m-D6UUDeXR.png" alt="logo">
+    </div>
+  </div>
+
+  <div class="site-pre-loader">
+    <canvas id="loader-canvas"></canvas>
+    <div class="sound-follow">CLICK ANYWHERE TO ACTIVATE THE EXPERIENCE</div>
+    <div class="number-count">000</div>
+  </div>
+
+  <div class="modal-blogs">
+    <div class="close-sidebar-blog">
+      <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" fill="none">
+        <path d="M1.29074 23L0 21.7093L10.2093 11.5L0 1.29074L1.29074 0L11.5 10.2093L21.7093 0L23 1.29074L12.7907 11.5L23 21.7093L21.7093 23L11.5 12.7907L1.29074 23Z" fill="#E6E6E6" />
+      </svg>
+    </div>
+    <div class="content-blogs">
+      <div class="Date-blog">Visual Journal</div>
+      <h1>THOUGHTS & PERSPECTIVES</h1>
+      <p>Exploring the intersections of creative frontend development, intentional interaction design, and rigorous security systems.</p>
+      <div class="by-who">SAHIL KUMAR</div>
+    </div>
+    <div class="image-blog">
+      <img src="./assets/blog-motion.jpg" alt="blog-hero" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+  </div>
+
+  <!-- Three.js Classical Statue 3D Canvas -->
+  <div class="roman-statue-viewer"></div>
+
+  <div class="custom-cursor" id="customCursor">
+    <img src="./assets/cursor_128.png" alt="cursor">
+  </div>
+
+  <nav>
+    <ul>
+      <li><a class="active-animate" href="#home">HOME</a>
+        <div class="plus-for-hover"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+      </li>
+      <li><a class="active-animate" href="#about">ABOUT</a>
+        <div class="plus-for-hover"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+      </li>
+      <li><a class="active-animate" href="#services">SERVICES</a>
+        <div class="plus-for-hover"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+      </li>
+      <li><a class="active-animate" href="#work">WORK</a>
+        <div class="plus-for-hover"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+      </li>
+      <li><a class="active-animate" href="#blog">BLOG</a>
+        <div class="plus-for-hover"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+      </li>
+      <li><a class="active-animate" href="#contact">CONTACT US</a>
+        <div class="plus-for-hover"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <a class="active-animate" id="tiktok-link" href="https://github.com/sahillather5" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <div class="plus-for-hover">
+          <img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="">
+        </div>
+      </li>
+      <li>
+        <a class="active-animate" id="instagram-link" href="https://www.linkedin.com/in/sahil-kumar-a05384318/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        <div class="plus-for-hover">
+          <img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="">
+        </div>
+      </li>
+      <li>
+        <a class="active-animate" id="Behance-link" href="mailto:sahil548sk@gmail.com">EMAIL</a>
+        <div class="plus-for-hover">
+          <img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="">
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="./assets/bg-music--PxsalNb.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="modalAudio" loop preload="auto">
+    <source src="./assets/running-up-that-hill.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="fixed-bar-ledger">
+    <div class="plus-rotate"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+    <p class="Name-plus scale-up">CREATIVITY</p>
+    <div class="plus-rotate "><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+    <p class="Name-plus scale-up">LOGIC</p>
+    <div class="plus-rotate "><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+    <p class="Name-plus scale-up">SECURITY</p>
+    <div class="plus-rotate scale-up"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='22'%20viewBox='0%200%2021%2022'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%2011.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z'%20fill='white'/%3e%3c/svg%3e" alt="icon"></div>
+  </div>
+
+  <!-- 01. HOME HERO -->
+  <div class="hero-section-home">
+    <div class="expertise-text">
+      <span>WEBSITE DESIGNER</span>
+      <span>DEVELOPER · UI/UX</span>
+      <span>CYBERSECURITY</span>
+    </div>
+    <div class="para-introduce-hero">
+      Where creativity meets logic, and ideas become experiences.<br>
+      Designing digital experiences. Building meaningful solutions. Exploring what's possible.
+    </div>
+    <div class="my-face-animate" id="home">
+      <img class="face-image" src="./assets/hero-sahil-shadow.webp" alt="Sahil Kumar" loading="lazy" decoding="async" width="1200" height="800">
+      <div class="shade">
+        <img src="./assets/shade-BqXoo-Hs-CzAjxAPx.webp" alt="shade" loading="lazy" decoding="async" width="1200" height="800">
+      </div>
+    </div>
+        <div class="scrolling-text">
+      <div class="rail">
+        <h4>Where creativity meets logic, and ideas become experiences.</h4>
+        <h4>Designing digital experiences &bull; Building meaningful solutions &bull; Exploring what's possible.</h4>
+        <h4>Where creativity meets logic, and ideas become experiences.</h4>
+        <h4>Designing digital experiences &bull; Building meaningful solutions &bull; Exploring what's possible.</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02. ABOUT ME -->
+  <div class="about-us" id="about">
+    <div class="intro-ab-section">
+      <h1 class="cinematic-title">This Will <br> <span class="fonts-c"> Feel </span> <br> Different</h1>
+    </div>
+    <div class="about-us-pictures">
+      <p class="cinematic-text"><span class="space"></span> I'm Sahil Kumar, a Computer Science student specializing in Cyber Security, with a strong interest in website design, development and digital experiences. I enjoy exploring how things work, understanding problems and transforming ideas into practical solutions. Whether it's designing an interface, developing a website or exploring security concepts, I believe every detail contributes to the bigger picture. My journey is driven by curiosity, experimentation and a constant desire to learn something new.</p>
+    </div>
+  </div>
+
+  <!-- FACTS & FIGURES -->
+  <div class="facts-figure-container">
+    <div class="section-break-fire">
+      <img src="./assets/fire-mWLvpWRN.gif" alt="fire" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <div class="facts-box">
+      <h1 class="numbers-facts">2028</h1>
+      <p class="para-facts">Expected Graduation — B.Tech CSE (Cyber Security) at SRM University, Sonipat.</p>
+    </div>
+    <div class="facts-box">
+      <h1 class="numbers-facts">100%</h1>
+      <p class="para-facts">Driven by curiosity, experimentation, and transformative digital problem-solving.</p>
+    </div>
+    <div class="facts-box">
+      <h1 class="numbers-facts">4+</h1>
+      <p class="para-facts">Core Focus: Creative Web Dev, UI/UX Design, 3D Experiences & Cybersecurity.</p>
+    </div>
+    <div class="section-break-fire-2">
+      <img src="./assets/fire-mWLvpWRN.gif" alt="fire" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+  </div>
+
+  <!-- 03 & 04. PHILOSOPHY & TECHNICAL EXPERTISE -->
+  <div class="box-section-ups">
+    <div class="services-para" id="services">
+      <p class="services-text">"Good design makes you look. Great experiences make you stay." Technology should not only work well but should also feel intuitive, meaningful and memorable.</p>
+      <div class="services-heading">
+        <div class="breaks">EXPERTISE</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="services-project">
+    <div class="svg-strokee">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+        <g clip-path="url(#clip0_613_21)">
+          <line x1="-56.9661" y1="540.293" x2="1986.12" y2="540.293" stroke="#990000" stroke-width="0.5"/>
+          <line x1="959.823" y1="540.177" x2="264.823" y2="-153.822" stroke="#990000" stroke-width="0.5"/>
+          <line x1="564.829" y1="540.183" x2="-152.523" y2="-128.776" stroke="#990000" stroke-width="0.5"/>
+          <line x1="565.175" y1="541.228" x2="-152.186" y2="1210.18" stroke="#990000" stroke-width="0.5"/>
+          <line y1="-0.25" x2="980.867" y2="-0.25" transform="matrix(0.731345 -0.682008 -0.682008 -0.731345 370.648 540)" stroke="#990000" stroke-width="0.5"/>
+          <line x1="371.17" y1="540.817" x2="1090.17" y2="1206.81" stroke="#990000" stroke-width="0.5"/>
+          <line x1="1544.83" y1="540.183" x2="827.477" y2="-128.776" stroke="#990000" stroke-width="0.5"/>
+          <line x1="1545.17" y1="541.228" x2="827.814" y2="1210.18" stroke="#990000" stroke-width="0.5"/>
+          <line y1="-0.25" x2="980.867" y2="-0.25" transform="matrix(0.731345 -0.682008 -0.682008 -0.731345 1356.65 540)" stroke="#990000" stroke-width="0.5"/>
+          <line y1="-0.25" x2="980.867" y2="-0.25" transform="matrix(0.731354 0.681998 0.681998 -0.731354 1356.64 541.045)" stroke="#990000" stroke-width="0.5"/>
+          <line x1="959.823" y1="539.823" x2="1654.18" y2="-154.175" stroke="#990000" stroke-width="0.5"/>
+          <line y1="-0.25" x2="981.09" y2="-0.25" transform="matrix(0.707107 0.707107 0.707107 -0.707107 959.624 539.626)" stroke="#990000" stroke-width="0.5"/>
+          <path d="M959.5 540L406.598 1092.12" stroke="#990000" stroke-width="0.5"/>
+          <line x1="959.333" y1="1207.09" x2="959.333" y2="-125.999" stroke="#990000" stroke-width="0.5"/>
+          <path d="M1356.75 933.75H565.25V145.749L1356.75 143.25V933.75Z" stroke="#990000" stroke-width="0.5"/>
+        </g>
+        <defs>
+          <clipPath id="clip0_613_21">
+            <rect width="1920" height="1080" fill="white"/>
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="pictures-services">
+      <div class="uiux right1"><img src="./assets/project-arum.jpg" alt="Web Development" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux left1"><img src="./assets/project-vap.jpg" alt="UI UX Design" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux right1"><img src="./assets/project-moodverse.jpg" alt="Cybersecurity" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux left1"><img src="./assets/project-the-eye.jpg" alt="Detection Engineering" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux left1"><img src="./assets/project-ueba.jpg" alt="3D Web Experiences" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux left1"><img src="./assets/SERVICES-6-BK3PX9RD.avif" alt="SIEM Monitoring" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux right1"><img src="./assets/SERVICES-1-DNEv9Ogg.avif" alt="Interaction Design" loading="lazy" decoding="async" width="1200" height="800"></div>
+      <div class="uiux left1"><img src="./assets/SERVICES-8 (2)-WFXeJ1A8.avif" alt="Security Architecture" loading="lazy" decoding="async" width="1200" height="800"></div>
+    </div>
+
+    <div class="scroll-downn">
+      <div class="services-change-1">
+        <div class="word1">CREATIVE</div>
+        <div class="word1">SECURITY</div>
+      </div>
+    </div>
+
+    <!-- TEXT POINT GROUPS -->
+    <div class="expertise-wrapper">
+      <div class="expertise-set set-1">
+        <div class="points">HTML · CSS · JavaScript · Java</div>
+        <div class="points">Responsive Web & Frontend</div>
+        <div class="points">UI/UX Design & Design Thinking</div>
+        <div class="points">Visual Hierarchy & Layout</div>
+      </div>
+
+      <div class="expertise-set set-2">
+        <div class="points">Cybersecurity Fundamentals</div>
+        <div class="points">Linux & Windows Systems</div>
+        <div class="points">SIEM & Threat Monitoring</div>
+        <div class="points">UEBA & Detection Engineering</div>
+      </div>
+    </div>
+
+    <div class="another-fall">
+      <div class="content-section-fall">
+        <div class="heading-fall">
+          Curiosity is my <span class="fonts">starting</span> point.
+        </div>
+        <p class="fall-para">
+          Execution is my focus. I appreciate both the visual side of digital experiences and the logic that makes them function.
+        </p>
+      </div>
+      <div class="paper-tear">
+        <img src="./assets/paper-tore-7VX6INnu.png" alt="Paper Tear" loading="lazy" decoding="async" width="1200" height="800">
+      </div>
+      <div class="men-fall">
+        <img src="./assets/falling-BiHYeG99.gif" alt="Falling Men" loading="lazy" decoding="async" width="1200" height="800">
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY SIDEBAR DRAWER -->
+  <div class="case-study-side-bar">
+    <div class="close-sidebar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" fill="none">
+        <path d="M1.29074 23L0 21.7093L10.2093 11.5L0 1.29074L1.29074 0L11.5 10.2093L21.7093 0L23 1.29074L12.7907 11.5L23 21.7093L21.7093 23L11.5 12.7907L1.29074 23Z" fill="#E6E6E6"/>
+      </svg>
+    </div>
+    <div class="image-hero-side">
+      <img src="" alt="Hero Image" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <div class="image-bg-hero">
+      <img src="" alt="Background Image" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <div class="date-about-project">
+      <p class="sidebar-date"></p>
+    </div>
+    <h1 class="sidebar-h1">Project Title</h1>
+    <p class="sidebar-p">Project Description</p>
+    <div class="project-tags"></div>
+    <section class="gallery-section">
+      <h3>Gallery</h3>
+      <div class="gallery-grid"></div>
+    </section>
+    <section class="project-role">
+      <div class="section-heading">
+        <span>Contribution & Roles</span>
+      </div>
+      <ul class="role-list"></ul>
+    </section>
+  </div>
+
+  <!-- 05. PROJECTS (WORK) -->
+  <div class="container" id="work">
+    <div class="circle-follow-view">
+      <div class="ring-circle">
+        <img src="./assets/ring-BuaafO6K.avif" alt="">
+      </div>
+      VIEW
+    </div>
+    <div class="time-steps-slider">
+      <div class="circle-steps">
+        <svg width="80" height="80">
+          <circle cx="40" cy="40" r="35" stroke="white" stroke-width="1" fill="none" stroke-dasharray="219.91" stroke-dashoffset="219.91" />
+        </svg>
+        <h1>01</h1>
+      </div>
+    </div>
+
+    <div class="steps-overlay-bg-change">
+      <img src="" alt="Step Background" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <div class="text-chnage-on-steps">
+      <h1>My work</h1>
+      <p>Scroll down for more</p>
+    </div>
+
+    <!-- Step 1: ARUM -->
+    <div class="step" id="step-1">
+      <img src="./assets/project-arum.jpg" alt="ARUM" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <!-- Step 2: VAP -->
+    <div class="step">
+      <img src="./assets/project-vap.jpg" alt="VAP" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <!-- Step 3: MOODVERSE -->
+    <div class="step">
+      <img src="./assets/project-moodverse.jpg" alt="MOODVERSE" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <!-- Step 4: THE EYE -->
+    <div class="step">
+      <img src="./assets/project-the-eye.jpg" alt="THE EYE" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    <!-- Step 5: UEBA LOGIN SECURITY MONITOR -->
+    <div class="step">
+      <img src="./assets/project-ueba.jpg" alt="UEBA LOGIN SECURITY MONITOR" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+  </div>
+
+  <!-- CREATIVE DIRECTION & APPROACH -->
+  <div class="step-of-work">
+    <div class="boxes-for-step">
+      <div class="box-step-main">
+        <h1>01 — Think</h1>
+        <p>Every project starts with an idea. I explore its purpose, understand the problem and imagine what the experience could become.</p>
+      </div>
+      <div class="box-step-main">
+        <h1>02 — Visualise</h1>
+        <p>I translate ideas into visual directions through composition, typography, colours and interaction concepts.</p>
+      </div>
+      <div class="box-step-main moving-out">
+        <h1>03 — Create</h1>
+        <p>I bring those concepts to life through design and development, focusing on details that make the experience distinctive.</p>
+      </div>
+      <div class="box-step-main">
+        <h1>04 — Refine</h1>
+        <p>I believe the smallest details can make the biggest difference. I continuously improve, test and refine my work.</p>
+      </div>
+    </div>
+    <div class="para-for-stepss">
+      I don't just design interfaces. I think about experiences. For me, design is more than colours, typography and layouts. It's about understanding how people interact with digital products and making those interactions feel natural.
+    </div>
+    <img src="./assets/mohsin-standing-CVnvgAtQ.avif" alt="Sahil Kumar" loading="lazy" decoding="async" width="1200" height="800">
+    <div class="heading-of-step-work">
+      <h1>From Concept to Code, Every Step Is Built With Curiosity, Precision, and <span class="fancy"> Purpose.</span></h1>
+    </div>
+  </div>
+
+  <!-- 06. VISUAL JOURNAL / BLOG -->
+  <div class="blog-section" id="blog">
+    <div class="blogs-main-headings">
+      <p class="blog-heading">
+        VISUAL <span class="fonts">JOURNAL</span>
+      </p>
+      <div class="points-blogs">
+        <span class="blog-para">
+          A collection of design experiments, creative processes, front-end discoveries, and security insights. Every project begins with an idea, evolves through exploration, and becomes an experience worth sharing.
+        </span>
+      </div>
+    </div>
+
+    <div class="cards-blogs">
+      <div class="card-1">
+        <div class="image-blog">
+          <img src="./assets/blog-motion.jpg" alt="Motion Beyond Animation" loading="lazy" decoding="async" width="1200" height="800">
+          <div class="follow-blog"></div>
+        </div>
+        <p>Motion Beyond Animation</p>
+      </div>
+
+      <div class="card-1">
+        <div class="image-blog">
+          <img src="./assets/blog-dark-interfaces.jpg" alt="The Psychology of Dark Interfaces" loading="lazy" decoding="async" width="1200" height="800">
+          <div class="follow-blog"></div>
+        </div>
+        <p>The Psychology of Dark Interfaces</p>
+      </div>
+
+      <div class="card-1">
+        <div class="image-blog">
+          <img src="./assets/blog-experiences.jpg" alt="Designing Experiences, Not Websites" loading="lazy" decoding="async" width="1200" height="800">
+          <div class="follow-blog"></div>
+        </div>
+        <p>Designing Experiences, Not Websites</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07. WHY WORK WITH ME / THOUGHTS & PHILOSOPHY (3D Floor Boards Canvas) -->
+  <div class="regonizations">
+    <div class="regonizations-canvas"></div>
+    <div class="split-container-main">
+      <div class="split-panel split-panel-left">
+        <p>"Curiosity is my starting point. Execution is my focus." · "Where creativity meets logic, and ideas become experiences." · "I combine creative design with cybersecurity to solve problems from different angles."</p>
+        <div class="split-content">
+          <h2><span class="fonts">WHY WORK</span><br>WITH ME</h2>
+        </div>
+      </div>
+      <div class="split-panel split-panel-right">
+        <p>"Good design makes you look. Great experiences make you stay." · "Details are not details. They make the experience." · "Always exploring, always evolving."</p>
+        <div class="split-content">
+          <h2><span class="fonts">THOUGHTS &</span><br>PHILOSOPHY</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08. CONTACT CTA -->
+  <div class="before-footer-cta" id="contact">
+    <h1 class="cta-title">
+      Have an idea? Let's make something
+      <span class="fonts">meaningful.</span>
+    </h1>
+    <div class="cta-footer" id="contactopen">
+      <div class="ring-circle">
+        <img src="./assets/ring-BuaafO6K.avif" alt="">
+      </div>
+      LET'S <span class="fonts">CONNECT</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-hit" id="footer">
+    <div id="app" class="three-container"></div>
+        <div class="scrolling-text">
+      <div class="rail">
+        <h4 class="fonts-change">Designed with curiosity. Built with purpose. Always evolving.</h4>
+        <h4 class="fonts-change">&copy; 2026 Sahil Kumar. All rights reserved.</h4>
+        <h4 class="fonts-change">Designed with curiosity. Built with purpose. Always evolving.</h4>
+        <h4 class="fonts-change">&copy; 2026 Sahil Kumar. All rights reserved.</h4>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Audio Control & Modal Audio System -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const audioBtn = document.getElementById("audioToggleBtn");
+      const bgAudio = document.getElementById("bgMusic");
+      const modalAudio = document.getElementById("modalAudio");
+      const soundWave = document.querySelector(".sound-wave");
+
+      let wasBgPlayingBeforeModal = false;
+      let isModalActive = false;
+
+      function updateAudioUI(isPlaying) {
+        if (!audioBtn) return;
+        if (isPlaying) {
+          audioBtn.classList.add("is-playing");
+          const textEl = audioBtn.querySelector(".audio-btn-text");
+          if (textEl) textEl.textContent = "SOUND: ON";
+          if (soundWave) {
+            soundWave.classList.remove("off");
+            soundWave.classList.add("on");
+          }
+        } else {
+          audioBtn.classList.remove("is-playing");
+          const textEl = audioBtn.querySelector(".audio-btn-text");
+          if (textEl) textEl.textContent = "SOUND: OFF";
+          if (soundWave) {
+            soundWave.classList.remove("on");
+            soundWave.classList.add("off");
+          }
+        }
+      }
+
+      window.__playModalAudio = function() {
+        isModalActive = true;
+        if (bgAudio && !bgAudio.paused) {
+          wasBgPlayingBeforeModal = true;
+          bgAudio.pause();
+        }
+        if (modalAudio) {
+          modalAudio.currentTime = 0;
+          modalAudio.volume = 0.85;
+          const p = modalAudio.play();
+          if (p !== undefined) {
+            p.then(() => updateAudioUI(true)).catch(err => {
+              console.warn("Modal audio play deferred:", err);
+            });
+          }
+        }
+      };
+
+      window.__stopModalAudio = function() {
+        isModalActive = false;
+        if (modalAudio) {
+          modalAudio.pause();
+          modalAudio.currentTime = 0;
+        }
+        if (wasBgPlayingBeforeModal && bgAudio) {
+          wasBgPlayingBeforeModal = false;
+          bgAudio.volume = 0.75;
+          const p = bgAudio.play();
+          if (p !== undefined) {
+            p.then(() => updateAudioUI(true)).catch(() => {});
+          }
+        } else {
+          if (!bgAudio || bgAudio.paused) {
+            updateAudioUI(false);
+          }
+        }
+      };
+
+      if (audioBtn) {
+        audioBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (isModalActive && modalAudio) {
+            if (modalAudio.paused) {
+              modalAudio.play().then(() => updateAudioUI(true)).catch(() => {});
+            } else {
+              modalAudio.pause();
+              updateAudioUI(false);
+            }
+          } else if (bgAudio) {
+            if (bgAudio.paused) {
+              bgAudio.volume = 0.75;
+              const playPromise = bgAudio.play();
+              if (playPromise !== undefined) {
+                playPromise.then(() => {
+                  updateAudioUI(true);
+                }).catch(err => {
+                  console.warn("Audio autoplay blocked, unlocking audio:", err);
+                  bgAudio.muted = false;
+                  bgAudio.play().then(() => updateAudioUI(true)).catch(e => console.error("Audio error:", e));
+                });
+              }
+            } else {
+              bgAudio.pause();
+              updateAudioUI(false);
+            }
+          }
+        });
+      }
+
+      // Synchronize when audio state changes
+      if (bgAudio) {
+        bgAudio.addEventListener("play", () => { if (!isModalActive) updateAudioUI(true); });
+        bgAudio.addEventListener("pause", () => { if (!isModalActive) updateAudioUI(false); });
+      }
+      if (modalAudio) {
+        modalAudio.addEventListener("play", () => updateAudioUI(true));
+        modalAudio.addEventListener("pause", () => {
+          if (isModalActive && (!bgAudio || bgAudio.paused)) updateAudioUI(false);
+        });
+      }
+
+      // Click to activate experience immediately on loading screen
+      const preloader = document.querySelector('.site-pre-loader');
+      function activateExperience() {
+        if (window.__dismissLoader) {
+          window.__dismissLoader(true);
+        }
+        if (bgAudio && bgAudio.paused && !isModalActive) {
+          bgAudio.volume = 0.75;
+          const p = bgAudio.play();
+          if (p !== undefined) {
+            p.then(() => updateAudioUI(true)).catch(() => {
+              bgAudio.muted = false;
+              bgAudio.play().then(() => updateAudioUI(true)).catch(() => {});
+            });
+          }
+        }
+      }
+
+      if (preloader) {
+        preloader.addEventListener('click', activateExperience);
+      }
+      document.addEventListener('click', function onFirstDocClick() {
+        const pl = document.querySelector('.site-pre-loader');
+        if (pl && pl.style.display !== 'none' && getComputedStyle(pl).opacity !== '0') {
+          activateExperience();
+        }
+      }, { once: true });
+
+      // Escape key to close any modal
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const closeSidebar = document.querySelector(".case-study-side-bar .close-sidebar");
+          const closeBlog = document.querySelector(".close-sidebar-blog");
+          if (document.body.classList.contains("sidebar-open") && closeSidebar) {
+            closeSidebar.click();
+          }
+          if (closeBlog) {
+            closeBlog.click();
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
