@@ -316,10 +316,11 @@
     }
   
     /* =================================================== */
-    /* GLOBAL BASE, DESKTOP POLISH & MOBILE OPTIMIZATION   */
+    /* MINIMAL ERROR FIXES & FAITHFUL MOBILE SCALING       */
+    /* Preserves the exact desktop design & visual identity*/
     /* =================================================== */
 
-    /* Ensure black backdrop everywhere (prevents white flash on overscroll / WebGL fallback) */
+    /* Prevent white background flash on overscroll or WebGL fallback */
     html {
       background-color: #000 !important;
       -webkit-text-size-adjust: 100%;
@@ -336,19 +337,19 @@
       }
     }
 
-    /* Touch-friendly tap targets & remove mobile highlight lag */
+    /* Touch responsiveness without visual redesign */
     button, a, .step, .card-1, .menu-2-bar, .close-sidebar, .close-sidebar-blog, .close-sidebar-contact, #contactopen, .cta-connect {
       touch-action: manipulation;
       -webkit-tap-highlight-color: rgba(255, 31, 31, 0.2);
     }
 
-    /* Fix Split Panel text overlap on BOTH desktop and mobile */
+    /* Fix Split Panel text overlap on BOTH desktop and mobile (same left/right split design) */
     .regonizations .split-panel {
       display: flex !important;
       flex-direction: column !important;
       justify-content: center !important;
       align-items: center !important;
-      padding: 2rem !important;
+      padding: 1.5rem !important;
       box-sizing: border-box !important;
     }
     .regonizations .split-panel-left .split-content,
@@ -361,7 +362,7 @@
       transform: none !important;
     }
     .regonizations .split-content h2 {
-      font-size: clamp(32px, 5.2vw, 88px) !important;
+      font-size: clamp(20px, 5vw, 84px) !important;
       line-height: 0.95 !important;
       white-space: normal !important;
       text-align: center !important;
@@ -373,16 +374,15 @@
       right: auto !important;
       bottom: auto !important;
       transform: none !important;
-      width: min(92%, 44ch) !important;
-      margin: 18px auto 0 !important;
+      width: min(94%, 44ch) !important;
+      margin: 14px auto 0 !important;
       order: 2;
-      font-size: clamp(13px, 1.15vw, 18px) !important;
-      line-height: 1.45 !important;
+      font-size: clamp(10px, 1.15vw, 17px) !important;
+      line-height: 1.4 !important;
       text-align: center !important;
-      color: #d62828 !important;
     }
 
-    /* Preloader readability & safe background */
+    /* Preloader safe red base & legible counter/prompt (same red/black look) */
     .site-pre-loader {
       background-color: #900 !important;
       inset: 0 !important;
@@ -394,7 +394,6 @@
       font-size: clamp(92px, 24vw, 280px) !important;
       letter-spacing: 0.02em !important;
       background-color: transparent !important;
-      color: #090909 !important;
     }
     .site-pre-loader .sound-follow {
       font-size: 12px !important;
@@ -403,37 +402,11 @@
       top: auto !important;
       bottom: max(12%, 48px) !important;
       line-height: 1.6 !important;
-      color: rgba(255, 255, 255, 0.92) !important;
     }
 
-    /* Contact title & button clean responsiveness */
-    .before-footer-cta .cta-title {
-      text-align: center !important;
-      padding: 0 20px !important;
-      box-sizing: border-box !important;
-      max-width: 100% !important;
-      position: relative !important;
-      z-index: 20 !important;
-    }
-    .before-footer-cta .cta-footer {
-      position: relative !important;
-      z-index: 25 !important;
-    }
-
-    /* =================================================== */
-    /* COMPREHENSIVE MOBILE LAYOUT (360px - 768px)         */
-    /* NOTE: Use explicit px/vw (NOT rem!) because desktop */
-    /* sets html { font-size: 0.8333vw } (~3.25px on 390px)*/
-    /* =================================================== */
+    /* Mobile scaling ONLY: keep exact desktop layout, colors, and elements — just fix overflow/collisions/tiny rem text */
     @media (max-width: 768px) {
-      /* Atmospheric 3D statue stays behind text & never slices headings on mobile */
-      .roman-statue-viewer {
-        z-index: 120 !important;
-        opacity: 0.3 !important;
-        height: 100svh !important;
-      }
-
-      /* Prevent giant rotated SVG in .services-project from widening mobile viewport */
+      /* Contain rotated SVG so mobile layout viewport never expands */
       .svg-strokee {
         position: absolute !important;
         inset: 0 !important;
@@ -443,28 +416,29 @@
         pointer-events: none !important;
       }
 
-      /* Top Header: Audio Button (Left) | Logo (Center) | Menu (Right) */
-      .audio-toggle-btn {
-        top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+      /* Same desktop header layout: Logo (Left) | Audio (Right, left of Menu) | Menu (Far Right) */
+      .logo-3d {
+        top: calc(10px + env(safe-area-inset-top, 0px)) !important;
         left: 12px !important;
-        right: auto !important;
-        height: 36px !important;
-        max-width: calc(100vw - 88px) !important;
-        padding: 0 12px !important;
-        font-size: 11px !important;
-        font-weight: 600 !important;
+        width: 46px !important;
+        height: 46px !important;
+        z-index: 2300 !important;
+      }
+      .audio-toggle-btn {
+        top: calc(15px + env(safe-area-inset-top, 0px)) !important;
+        right: 64px !important;
+        left: auto !important;
+        height: 34px !important;
+        max-width: calc(100vw - 134px) !important;
+        padding: 0 11px !important;
+        font-size: 10.5px !important;
         letter-spacing: 0.08em !important;
-        border-radius: 999px !important;
         gap: 6px !important;
         z-index: 2350 !important;
-        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 31, 31, 0.3) !important;
       }
       .audio-toggle-btn .audio-btn-text {
-        font-size: 11px !important;
+        font-size: 10.5px !important;
         line-height: 1 !important;
-        display: inline-block !important;
-        height: auto !important;
-        width: auto !important;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
@@ -474,28 +448,12 @@
         width: 14px !important;
         flex-shrink: 0 !important;
       }
-
-      .logo-3d {
-        top: calc(9px + env(safe-area-inset-top, 0px)) !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
+      .menu-2-bar {
+        top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+        right: 12px !important;
+        left: auto !important;
         width: 42px !important;
         height: 42px !important;
-        z-index: 2300 !important;
-        pointer-events: none !important;
-      }
-      .logo-3d img {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: contain !important;
-      }
-
-      .menu-2-bar {
-        top: calc(8px + env(safe-area-inset-top, 0px)) !important;
-        right: 10px !important;
-        left: auto !important;
-        width: 44px !important;
-        height: 44px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -513,709 +471,388 @@
         transform: translate(-50%, 5px) !important;
       }
 
-      /* Hide hamburger & logo behind modal close button when case study drawer is open */
-      body.sidebar-open .menu-2-bar,
-      body.sidebar-open .logo-3d {
+      /* Prevent hamburger lines from showing behind the modal close button */
+      body.sidebar-open .menu-2-bar {
         opacity: 0 !important;
         pointer-events: none !important;
       }
 
-      /* Hide duplicate floating equalizer on mobile (header button already has equalizer) */
-      .sound-wave,
+      /* Same bottom-left sound-wave, positioned cleanly above ledger bar */
+      .sound-wave {
+        left: 14px !important;
+        bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important;
+        width: 110px !important;
+        z-index: 940 !important;
+      }
       body > .sound-follow {
         display: none !important;
       }
 
-      /* Bottom ledger bar with safe-area padding & crisp readability */
-      .fixed-bar-ledger {
-        bottom: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-        box-sizing: border-box !important;
-        font-size: 10px !important;
-        letter-spacing: 0.12em !important;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0)) !important;
-        z-index: 950 !important;
-      }
-      .fixed-bar-ledger .plus-rotate img {
-        width: 12px !important;
-        height: 12px !important;
-      }
-
-      /* Floating Let's Connect pill cleanly above bottom ledger */
+      /* Same bottom-right Let's Connect pill, positioned cleanly above ledger bar */
       .cta-connect {
         right: 12px !important;
-        bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
         padding: 6px 10px !important;
-        border-radius: 10px !important;
-        background: rgba(10, 10, 10, 0.88) !important;
-        z-index: 960 !important;
+        z-index: 950 !important;
       }
       .cta-connect .icon {
         width: 28px !important;
         height: 28px !important;
         margin-right: 8px !important;
-        border-radius: 6px !important;
       }
       .cta-connect .live {
-        font-size: 9.5px !important;
-        letter-spacing: 0.08em !important;
+        font-size: 9px !important;
       }
       .cta-connect .live-2 {
-        font-size: 12px !important;
+        font-size: 11.5px !important;
       }
       .cta-connect .dots {
-        width: 6px !important;
-        height: 6px !important;
         position: static !important;
         display: inline-block !important;
+        width: 6px !important;
+        height: 6px !important;
       }
 
-      /* Hero Section Mobile Polish */
+      /* Same bottom ledger bar */
+      .fixed-bar-ledger {
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        box-sizing: border-box !important;
+        font-size: 10px !important;
+        z-index: 930 !important;
+      }
+      .fixed-bar-ledger .plus-rotate img {
+        width: 11px !important;
+        height: 11px !important;
+      }
+
+      /* Same Hero composition, clear of bottom controls */
       .hero-section-home {
-        height: 100vh !important;
         height: 100svh !important;
-        min-height: 560px !important;
+        min-height: 540px !important;
         width: 100% !important;
         overflow: hidden !important;
-        background: linear-gradient(250deg, rgba(214, 4, 7, 0.9) 0%, rgba(0, 0, 0, 1) 100%);
-      }
-      .my-face-animate {
-        width: 100% !important;
-        height: 100% !important;
-        justify-content: center !important;
-        align-items: center !important;
-      }
-      .face-image {
-        width: 100% !important;
-        height: 92% !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        object-fit: cover !important;
-        object-position: center 22% !important;
-        transform: none !important;
       }
       .para-introduce-hero {
-        position: absolute !important;
-        bottom: calc(102px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
         left: 14px !important;
         top: auto !important;
-        max-width: 56% !important;
-        font-size: 12px !important;
-        line-height: 1.4 !important;
-        z-index: 180 !important;
-        color: #f5f5f5 !important;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95) !important;
+        max-width: 55% !important;
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
       }
       .expertise-text {
-        position: absolute !important;
-        bottom: calc(102px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
         right: 14px !important;
         top: auto !important;
         max-width: 40% !important;
         text-align: right !important;
         font-size: 11px !important;
-        line-height: 1.5 !important;
-        z-index: 180 !important;
-        color: #f5f5f5 !important;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95) !important;
-      }
-      .scrolling-text {
-        height: 100% !important;
+        line-height: 1.4 !important;
       }
       .scrolling-text .rail h4 {
         font-size: clamp(38px, 12vw, 56px) !important;
         line-height: 1.1 !important;
       }
 
-      /* About Section readability & spacing */
+      /* Same About section colors & layout, scaled cleanly */
       .about-us {
-        height: auto !important;
-        min-height: 100svh !important;
-        width: 100% !important;
-        padding: 96px 20px 64px !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        justify-content: center !important;
-        gap: 24px !important;
-        position: relative !important;
-        z-index: 200 !important;
         overflow: hidden !important;
-      }
-      .about-us .intro-ab-section {
-        width: 100% !important;
-        height: auto !important;
-        position: static !important;
+        padding: 72px 16px 48px !important;
+        box-sizing: border-box !important;
       }
       .about-us .cinematic-title {
-        font-size: clamp(42px, 12.5vw, 58px) !important;
-        line-height: 1.02 !important;
+        font-size: clamp(38px, 11.5vw, 56px) !important;
+        line-height: 0.95 !important;
         width: 100% !important;
-        margin: 0 !important;
-        position: static !important;
-        color: #e61c1c !important;
       }
       .about-us .fonts-c {
-        font-size: clamp(54px, 16vw, 76px) !important;
-        letter-spacing: -0.02em !important;
-        line-height: 0.95 !important;
-      }
-      .about-us .about-us-pictures {
-        width: 100% !important;
-        height: auto !important;
-        position: static !important;
+        font-size: clamp(50px, 15vw, 72px) !important;
       }
       .about-us .cinematic-text {
-        font-size: 15px !important;
-        line-height: 1.65 !important;
-        width: 100% !important;
-        color: #f0e4e4 !important;
-        margin: 0 !important;
-      }
-      .about-us .cinematic-text .space {
-        display: none !important;
-      }
-
-      /* Facts Section readability */
-      .facts-figure-container {
-        height: auto !important;
-        min-height: 100svh !important;
-        width: 100% !important;
-        padding: 80px 18px 60px !important;
-        box-sizing: border-box !important;
-        justify-content: center !important;
-        position: relative !important;
-        z-index: 200 !important;
-      }
-      .facts-box {
-        height: auto !important;
-        width: 100% !important;
-        padding: 28px 0 !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        transform: none !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
-      }
-      .facts-box h1 {
-        font-size: clamp(52px, 16vw, 76px) !important;
-        line-height: 1 !important;
-        margin: 0 !important;
-        color: #fff2f2 !important;
-      }
-      .facts-box p {
-        font-size: 13.5px !important;
+        font-size: 14px !important;
         line-height: 1.55 !important;
         width: 100% !important;
-        margin: 0 !important;
-        color: #ffe2e2 !important;
-        font-weight: 400 !important;
       }
 
-      /* Expertise Intro Header */
+      /* Same Facts section: #900 red bg, #000 black numbers & text, just readable sizing */
+      .facts-figure-container {
+        overflow: hidden !important;
+      }
+      .facts-box h1 {
+        font-size: clamp(46px, 15vw, 72px) !important;
+        line-height: 1 !important;
+      }
+      .facts-box p {
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
+        width: 46% !important;
+      }
+
+      /* Same Expertise intro: right-aligned red quote + EXPERTISE, cleared under header */
       .box-section-ups {
-        height: auto !important;
-        min-height: 300px !important;
-        width: 100% !important;
-        position: relative !important;
-        z-index: 200 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
         overflow: hidden !important;
       }
       .services-para {
-        width: 100% !important;
-        height: auto !important;
-        padding: 88px 20px 32px !important;
+        padding: 70px 14px 20px !important;
         box-sizing: border-box !important;
-        align-items: center !important;
       }
-      .services-para p,
-      .services-text {
-        padding-top: 0 !important;
-        text-align: center !important;
-        font-size: 16px !important;
-        line-height: 1.55 !important;
-        color: #f0e4e4 !important;
-        width: 100% !important;
-        max-width: 36ch !important;
+      .services-para p {
+        font-size: 13.5px !important;
+        line-height: 1.4 !important;
       }
       .services-heading {
-        font-size: clamp(36px, 11vw, 54px) !important;
-        width: 100% !important;
-        overflow: visible !important;
+        font-size: clamp(34px, 10.5vw, 52px) !important;
       }
       .breaks {
         transform: translate(0%) !important;
         font-size: clamp(34px, 10.5vw, 52px) !important;
       }
       .services-project {
-        height: 100svh !important;
-        width: 100% !important;
-        position: relative !important;
-        z-index: 200 !important;
         overflow: hidden !important;
       }
       .services-change-1 .word1 {
-        font-size: clamp(34px, 11vw, 52px) !important;
+        font-size: clamp(32px, 10.5vw, 48px) !important;
       }
       .expertise-set .points {
-        font-size: 15px !important;
-        line-height: 1.6 !important;
-        text-align: center !important;
-        padding: 0 16px !important;
-      }
-      .heading-fall {
-        font-size: clamp(28px, 8.5vw, 42px) !important;
-        line-height: 1.15 !important;
-      }
-      .fall-para {
-        font-size: 14px !important;
-        line-height: 1.55 !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
       }
 
-      /* Projects (Work) Section */
+      /* Same Work section */
       .container#work {
-        height: 100svh !important;
-        width: 100% !important;
-        position: relative !important;
-        z-index: 210 !important;
         overflow: hidden !important;
       }
-      .step {
-        width: 90vw !important;
-        left: 5vw !important;
-        height: 44svh !important;
-      }
       .text-chnage-on-steps {
-        flex-direction: column !important;
-        gap: 6px !important;
-        padding: 0 18px !important;
+        padding: 0 16px !important;
         box-sizing: border-box !important;
-        text-align: center !important;
-        top: 13% !important;
-        transform: none !important;
       }
       .text-chnage-on-steps h1 {
-        font-size: clamp(24px, 7.5vw, 36px) !important;
+        font-size: clamp(22px, 7vw, 34px) !important;
         padding-left: 0 !important;
-        margin: 0 !important;
-        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95) !important;
       }
       .text-chnage-on-steps p {
-        font-size: 12.5px !important;
-        line-height: 1.45 !important;
-        margin: 0 !important;
-        max-width: 34ch !important;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95) !important;
+        font-size: 11.5px !important;
       }
       .time-steps-slider {
-        bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
-        right: 50% !important;
-        transform: translateX(50%) !important;
-        height: 76px !important;
-        width: 76px !important;
+        bottom: 92px !important;
+        width: 80px !important;
+        height: 80px !important;
       }
       .time-steps-slider .circle-steps {
         width: 72px !important;
         height: 72px !important;
       }
+      .time-steps-slider svg {
+        transform: translate(-50%, -50%) rotate(-90deg) !important;
+      }
       .time-steps-slider h1 {
-        font-size: 20px !important;
+        font-size: 18px !important;
       }
 
-      /* Creative Direction & Approach (.step-of-work) - zero overflow, zero overlap */
+      /* Same Step-of-Work editorial layout (NO boxes/cards), just non-overlapping & no overflow */
       .step-of-work {
-        height: auto !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-        padding: 96px 18px 72px !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 24px !important;
-        position: relative !important;
-        z-index: 200 !important;
-        background: #000 !important;
         overflow: hidden !important;
-      }
-      .step-of-work img {
-        position: absolute !important;
-        inset: 0 !important;
         width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        opacity: 0.16 !important;
-        top: 0 !important;
-        left: 0 !important;
-        pointer-events: none !important;
       }
       .step-of-work .heading-of-step-work {
-        position: relative !important;
-        left: auto !important;
-        right: auto !important;
-        top: auto !important;
-        width: 100% !important;
-        margin: 0 !important;
-        order: 1;
-        mix-blend-mode: normal !important;
+        left: 14px !important;
+        right: 14px !important;
+        width: auto !important;
+        top: 6% !important;
       }
       .step-of-work .heading-of-step-work h1 {
-        font-size: clamp(26px, 7.2vw, 38px) !important;
-        line-height: 1.2 !important;
-        color: #f5f5f5 !important;
-        mix-blend-mode: normal !important;
-        margin: 0 !important;
+        font-size: clamp(20px, 6.2vw, 30px) !important;
+        line-height: 1.15 !important;
       }
       .step-of-work .para-for-stepss {
-        position: relative !important;
-        left: auto !important;
-        top: auto !important;
-        width: 100% !important;
-        margin: 0 !important;
-        order: 2;
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-        color: #e0d6d6 !important;
-        text-align: left !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        width: 72% !important;
+        left: 24% !important;
+        top: 20% !important;
       }
       .step-of-work .boxes-for-step {
-        position: relative !important;
+        width: 100% !important;
         left: 0 !important;
         right: 0 !important;
-        top: 0 !important;
         margin: 0 !important;
-        padding: 0 !important;
-        transform: none !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 16px !important;
-        width: 100% !important;
-        height: auto !important;
-        order: 3;
       }
-      .boxes-for-step .box-step-main,
-      .boxes-for-step .box-step-main:nth-child(1),
-      .boxes-for-step .box-step-main:nth-child(2),
-      .boxes-for-step .box-step-main:nth-child(3),
-      .boxes-for-step .box-step-main:nth-child(4) {
-        position: relative !important;
-        left: 0 !important;
+      .boxes-for-step .box-step-main {
+        width: 68% !important;
+        left: 6% !important;
         right: auto !important;
-        top: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        text-align: left !important;
-        padding: 18px 16px !important;
-        box-sizing: border-box !important;
-        border: 1px solid rgba(255, 31, 31, 0.3) !important;
-        border-radius: 12px !important;
-        background: rgba(15, 0, 0, 0.65) !important;
+      }
+      .boxes-for-step .box-step-main:nth-child(2) {
+        left: 28% !important;
+        text-align: right !important;
+      }
+      .boxes-for-step .box-step-main:nth-child(3) {
+        left: 6% !important;
+      }
+      .boxes-for-step .box-step-main:nth-child(4) {
+        left: 28% !important;
+        text-align: right !important;
       }
       .boxes-for-step .box-step-main h1 {
-        font-size: 28px !important;
-        line-height: 1.15 !important;
-        color: #ff2b2b !important;
-        margin: 0 0 8px !important;
+        font-size: clamp(18px, 5.5vw, 26px) !important;
+        line-height: 1.1 !important;
       }
       .boxes-for-step .box-step-main p {
-        font-size: 14px !important;
-        line-height: 1.55 !important;
-        color: #e6e0e0 !important;
-        margin: 0 !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
       }
 
-      /* Visual Journal / Blog Section - static heading, zero overflow, zero clipping */
+      /* Same Blog section, contained within viewport & zero clipping */
       .blog-section {
         height: auto !important;
         min-height: 100svh !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-        padding: 96px 16px 80px !important;
-        box-sizing: border-box !important;
         overflow: hidden !important;
-        z-index: 200 !important;
+        padding: 76px 14px 60px !important;
+        box-sizing: border-box !important;
       }
       .blogs-main-headings {
         position: relative !important;
         left: auto !important;
-        top: auto !important;
         right: auto !important;
+        top: auto !important;
         width: 100% !important;
-        height: auto !important;
-        padding: 0 0 28px !important;
-        margin: 0 !important;
+        padding: 0 0 24px !important;
         box-sizing: border-box !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 12px !important;
       }
       .blog-heading {
-        font-size: clamp(34px, 10vw, 48px) !important;
+        font-size: clamp(28px, 9vw, 44px) !important;
         width: 100% !important;
-        margin: 0 !important;
-        line-height: 1.05 !important;
-        color: #e61c1c !important;
-        text-align: left !important;
       }
       .blog-para,
       .points-blogs {
+        font-size: 12.5px !important;
+        line-height: 1.45 !important;
         width: 100% !important;
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-        color: #e2d4d4 !important;
-        text-align: left !important;
       }
       .blog-section .cards-blogs {
         width: 100% !important;
         height: auto !important;
-        padding: 0 !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        justify-content: flex-start !important;
-        gap: 24px !important;
+        gap: 18px !important;
       }
-      .blog-section .cards-blogs .card-1,
-      .blog-section .cards-blogs .card-1:nth-child(2) {
+      .blog-section .cards-blogs .card-1 {
         width: 100% !important;
-        transform: none !important;
-        margin-bottom: 0 !important;
       }
       .blog-section .cards-blogs .card-1 .image-blog {
-        height: 220px !important;
-        border-radius: 12px !important;
-        filter: brightness(0.9) !important;
+        height: 180px !important;
       }
       .blog-section .cards-blogs .card-1 p {
-        font-size: 16px !important;
-        color: #f5f5f5 !important;
-        margin: 12px 0 0 !important;
-        text-align: left !important;
-        width: 100% !important;
+        font-size: 14px !important;
       }
 
-      /* Split panels stacked cleanly top/bottom on mobile (slides apart to reveal 3D boards!) */
-      .regonizations {
-        height: 100svh !important;
-        width: 100% !important;
-        z-index: 200 !important;
-        overflow: hidden !important;
-      }
-      .regonizations .split-panel {
-        width: 100% !important;
-        height: 50% !important;
-        left: 0 !important;
-        right: auto !important;
-        padding: 20px 18px !important;
-      }
-      .regonizations .split-panel-left {
-        top: 0 !important;
-        border-bottom: 1px solid rgba(255, 31, 31, 0.28) !important;
-      }
-      .regonizations .split-panel-right {
-        top: 50% !important;
-      }
-      .regonizations .split-content h2 {
-        font-size: clamp(30px, 9.5vw, 44px) !important;
-        line-height: 1 !important;
-      }
-      .regonizations .split-panel-left p,
-      .regonizations .split-panel-right p {
-        font-size: 13px !important;
-        line-height: 1.5 !important;
-        width: 100% !important;
-        margin-top: 12px !important;
-      }
-
-      /* Contact CTA Section */
+      /* Same Contact section, scaled so "meaningful." never overflows */
       .before-footer-cta {
-        height: 100svh !important;
-        min-height: 560px !important;
-        width: 100% !important;
-        padding: 80px 18px 90px !important;
-        box-sizing: border-box !important;
-        gap: 44px !important;
-        z-index: 210 !important;
         overflow: hidden !important;
+        padding: 0 14px !important;
+        box-sizing: border-box !important;
       }
       .before-footer-cta .cta-title {
-        font-size: clamp(28px, 8.5vw, 42px) !important;
+        font-size: clamp(24px, 7.8vw, 38px) !important;
         line-height: 1.15 !important;
-        margin: 0 !important;
-        word-break: break-word !important;
+        text-align: center !important;
       }
       .before-footer-cta .cta-title .fonts {
-        font-size: clamp(42px, 12.5vw, 62px) !important;
-        display: block !important;
-        margin-top: 8px !important;
+        font-size: clamp(36px, 11.5vw, 56px) !important;
       }
       .before-footer-cta .cta-footer {
-        font-size: 18px !important;
-        min-width: 164px !important;
-        min-height: 164px !important;
-        padding: 18px !important;
-        display: inline-flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: center !important;
+        font-size: 15px !important;
       }
       .before-footer-cta .cta-footer .ring-circle img {
         scale: 3.4 !important;
       }
 
-      /* Footer Section */
+      /* Same Footer section */
       .footer-hit {
-        height: 100svh !important;
-        width: 100% !important;
         overflow: hidden !important;
       }
       .footer-hit .scrolling-text .rail h4 {
-        font-size: clamp(38px, 12vw, 56px) !important;
+        font-size: clamp(36px, 12vw, 54px) !important;
       }
 
-      /* Modals & Drawers - full viewport + ALWAYS visible touch-friendly close buttons */
-      .case-study-side-bar {
+      /* Modals: same dark design, contained to 100vw, tappable visible close buttons */
+      .case-study-side-bar,
+      .modal-contact-us,
+      .modal-blogs {
         width: 100vw !important;
         max-width: 100vw !important;
-        height: 100dvh !important;
         box-sizing: border-box !important;
         overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        padding: 70px 16px 48px !important;
+      }
+      .case-study-side-bar {
+        padding: 64px 16px 40px !important;
       }
       .case-study-side-bar .sidebar-h1 {
-        font-size: 26px !important;
-        line-height: 1.2 !important;
+        font-size: 24px !important;
       }
       .case-study-side-bar .sidebar-p,
       .case-study-side-bar .sidebar-date,
       .case-study-side-bar .role-list li,
       .case-study-side-bar .project-tags span {
-        font-size: 14px !important;
-        line-height: 1.55 !important;
+        font-size: 13.5px !important;
       }
-      .case-study-side-bar .section-heading span {
-        font-size: 13px !important;
+      .modal-contact-us {
+        padding: 64px 16px 40px !important;
       }
-      .case-study-side-bar .gallery-section h3 {
-        font-size: 20px !important;
-      }
-      .case-study-side-bar .image-bg-hero,
-      .case-study-side-bar .image-hero-side,
-      .case-study-side-bar img {
-        max-width: 100% !important;
+      .modal-contact-us input,
+      .modal-contact-us textarea,
+      .modal-contact-us .cta-submit {
+        width: 100% !important;
+        font-size: 15px !important;
         box-sizing: border-box !important;
+        position: relative !important;
+        left: auto !important;
+      }
+      .modal-blogs {
+        left: 0 !important;
+        top: 0 !important;
+        height: 100dvh !important;
+        padding: 64px 16px 32px !important;
+      }
+      .modal-blogs .content-blogs h1 {
+        font-size: 24px !important;
+      }
+      .modal-blogs .content-blogs p {
+        font-size: 13.5px !important;
       }
       .close-sidebar,
       .close-sidebar-blog,
       .close-sidebar-contact {
         position: fixed !important;
-        top: calc(14px + env(safe-area-inset-top, 0px)) !important;
-        right: 14px !important;
+        top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+        right: 12px !important;
         left: auto !important;
-        width: 44px !important;
-        height: 44px !important;
+        width: 40px !important;
+        height: 40px !important;
         opacity: 1 !important;
         transform: none !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        background: rgba(15, 15, 15, 0.9) !important;
-        border: 1px solid rgba(255, 31, 31, 0.65) !important;
+        background: rgba(13, 13, 13, 0.85) !important;
+        border: 1px solid rgba(255, 31, 31, 0.55) !important;
         border-radius: 50% !important;
         z-index: 999999 !important;
         pointer-events: auto !important;
       }
-      .close-sidebar svg,
-      .close-sidebar-blog svg,
-      .close-sidebar-contact svg {
-        width: 16px !important;
-        height: 16px !important;
-      }
-
-      /* Contact Us Modal containment */
-      .modal-contact-us {
-        width: 100vw !important;
-        max-width: 100vw !important;
-        height: 100dvh !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        padding: 72px 18px 48px !important;
-      }
-      .modal-contact-us h1 {
-        font-size: 32px !important;
-      }
-      .modal-contact-us input,
-      .modal-contact-us textarea,
-      .modal-contact-us .cta-submit {
-        font-size: 16px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        position: relative !important;
-        left: auto !important;
-        right: auto !important;
-      }
-
-      /* Blog Modal containment */
-      .modal-blogs {
-        width: 100vw !important;
-        max-width: 100vw !important;
-        height: 100dvh !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        left: 0 !important;
-        top: 0 !important;
-        flex-direction: column !important;
-        padding: 72px 18px 40px !important;
-        gap: 20px !important;
-      }
-      .modal-blogs .content-blogs,
-      .modal-blogs .image-blog {
-        width: 100% !important;
-        height: auto !important;
-      }
-      .modal-blogs .content-blogs h1 {
-        font-size: 26px !important;
-        line-height: 1.2 !important;
-      }
-      .modal-blogs .content-blogs p {
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-      }
-      .modal-blogs .Date-blog,
-      .modal-blogs .by-who {
-        font-size: 12px !important;
-      }
-
-      /* Fullscreen Nav Menu */
       .menu-navigate-scroll {
         left: 7% !important;
-        top: 14% !important;
+        top: 15% !important;
       }
       .menu-navigate-scroll a {
-        font-size: clamp(34px, 10.5vw, 50px) !important;
-        line-height: 1.25 !important;
+        font-size: clamp(32px, 10vw, 48px) !important;
+        line-height: 1.2 !important;
         margin-top: 0 !important;
-      }
-      .bottom-contact-ctas {
-        font-size: 12px !important;
-        padding: 0 7% calc(20px + env(safe-area-inset-bottom, 0px)) !important;
       }
       .bottom-contact-ctas p,
       .bottom-contact-ctas a {
-        font-size: 12px !important;
+        font-size: 11.5px !important;
       }
     }
   </style>
