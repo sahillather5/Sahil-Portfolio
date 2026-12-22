@@ -7,7 +7,8 @@
     "dev": "node server.js",
     "start": "node server.js",
     "serve": "node server.js",
-    "preview": "node server.js"
+    "preview": "node server.js",
+    "build": "node -e \"const fs=require('fs'),p=require('path');const req=['index.html','assets/index-BXnpqJiu.js','assets/index-CLJlWOw8.css','assets/hero-sahil-shadow.webp','assets/model1-hZVyFTy0.glb','assets/floor-Bfx8nsPH.glb'];const miss=req.filter(f=>!fs.existsSync(p.join(process.cwd(),f)));if(miss.length){console.error('Missing build assets:',miss);process.exit(1);}console.log('Static production build verified ('+req.length+' critical assets present).');\""
   },
   "keywords": [
     "portfolio",

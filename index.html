@@ -4,7 +4,7 @@
 <head>
   <!-- Basic -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Primary SEO -->
   <title>Sahil Kumar | Website Designer, Developer & Cybersecurity Enthusiast</title>
@@ -76,10 +76,12 @@
   <link rel="stylesheet" crossorigin href="./assets/index-CLJlWOw8.css">
 
   <script>
-    // Instant cursor tracking so cursor is 100% visible and follows pointer immediately across all screens
+    // Instant cursor tracking strictly for fine-pointer (desktop/mouse) devices only
     (function() {
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       let cur = null;
       function updateCursor(e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         if (!cur) cur = document.querySelector('.custom-cursor');
         if (cur) {
           cur.style.setProperty('left', e.clientX + 'px', 'important');
@@ -181,9 +183,11 @@
       }
     }
 
-    /* Complete elimination of default system/laptop cursor so only red portfolio cursor is visible */
-    html, body, *, *::before, *::after, a, button, input, select, textarea, canvas, iframe {
-      cursor: none !important;
+    /* Hide default system cursor ONLY on fine-pointer (mouse/desktop) devices */
+    @media (hover: hover) and (pointer: fine) {
+      html, body, *, *::before, *::after, a, button, input, select, textarea, canvas, iframe {
+        cursor: none !important;
+      }
     }
 
     /* Custom Cursor: Accurate pointer head alignment so clicks register exactly from cursor tip */
@@ -194,10 +198,15 @@
       width: 44px !important;
       height: 44px !important;
       opacity: 0;
-      display: block !important;
+      display: none;
       transform: translate(-35.2%, -26.6%) !important;
       will-change: left, top;
       transition: opacity 0.15s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor {
+        display: block !important;
+      }
     }
     .custom-cursor img {
       width: 100% !important;
@@ -229,9 +238,14 @@
       visibility: hidden;
       pointer-events: none;
     }
-    @media (max-width: 800px) {
+    @media (hover: none), (pointer: coarse), (max-width: 800px) {
       .custom-cursor {
-        display: block !important;
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      html, body, *, a, button {
+        cursor: auto !important;
       }
     }
 
@@ -299,6 +313,910 @@
       white-space: nowrap !important;
       flex-shrink: 0 !important;
       display: inline-block !important;
+    }
+  
+    /* =================================================== */
+    /* GLOBAL BASE, DESKTOP POLISH & MOBILE OPTIMIZATION   */
+    /* =================================================== */
+
+    /* Ensure black backdrop everywhere (prevents white flash on overscroll / WebGL fallback) */
+    html {
+      background-color: #000 !important;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip !important;
+    }
+    body {
+      background-color: #000 !important;
+      overflow-x: clip !important;
+      max-width: 100% !important;
+    }
+    @supports not (overflow-x: clip) {
+      html, body {
+        overflow-x: hidden !important;
+      }
+    }
+
+    /* Touch-friendly tap targets & remove mobile highlight lag */
+    button, a, .step, .card-1, .menu-2-bar, .close-sidebar, .close-sidebar-blog, .close-sidebar-contact, #contactopen, .cta-connect {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(255, 31, 31, 0.2);
+    }
+
+    /* Fix Split Panel text overlap on BOTH desktop and mobile */
+    .regonizations .split-panel {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      padding: 2rem !important;
+      box-sizing: border-box !important;
+    }
+    .regonizations .split-panel-left .split-content,
+    .regonizations .split-panel-right .split-content {
+      position: relative !important;
+      left: auto !important;
+      right: auto !important;
+      top: auto !important;
+      width: 100% !important;
+      transform: none !important;
+    }
+    .regonizations .split-content h2 {
+      font-size: clamp(32px, 5.2vw, 88px) !important;
+      line-height: 0.95 !important;
+      white-space: normal !important;
+      text-align: center !important;
+    }
+    .regonizations .split-panel-left p,
+    .regonizations .split-panel-right p {
+      position: relative !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      width: min(92%, 44ch) !important;
+      margin: 18px auto 0 !important;
+      order: 2;
+      font-size: clamp(13px, 1.15vw, 18px) !important;
+      line-height: 1.45 !important;
+      text-align: center !important;
+      color: #d62828 !important;
+    }
+
+    /* Preloader readability & safe background */
+    .site-pre-loader {
+      background-color: #900 !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+    }
+    .site-pre-loader .number-count {
+      font-size: clamp(92px, 24vw, 280px) !important;
+      letter-spacing: 0.02em !important;
+      background-color: transparent !important;
+      color: #090909 !important;
+    }
+    .site-pre-loader .sound-follow {
+      font-size: 12px !important;
+      letter-spacing: 0.18em !important;
+      width: min(90%, 420px) !important;
+      top: auto !important;
+      bottom: max(12%, 48px) !important;
+      line-height: 1.6 !important;
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* Contact title & button clean responsiveness */
+    .before-footer-cta .cta-title {
+      text-align: center !important;
+      padding: 0 20px !important;
+      box-sizing: border-box !important;
+      max-width: 100% !important;
+      position: relative !important;
+      z-index: 20 !important;
+    }
+    .before-footer-cta .cta-footer {
+      position: relative !important;
+      z-index: 25 !important;
+    }
+
+    /* =================================================== */
+    /* COMPREHENSIVE MOBILE LAYOUT (360px - 768px)         */
+    /* NOTE: Use explicit px/vw (NOT rem!) because desktop */
+    /* sets html { font-size: 0.8333vw } (~3.25px on 390px)*/
+    /* =================================================== */
+    @media (max-width: 768px) {
+      /* Atmospheric 3D statue stays behind text & never slices headings on mobile */
+      .roman-statue-viewer {
+        z-index: 120 !important;
+        opacity: 0.3 !important;
+        height: 100svh !important;
+      }
+
+      /* Prevent giant rotated SVG in .services-project from widening mobile viewport */
+      .svg-strokee {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+
+      /* Top Header: Audio Button (Left) | Logo (Center) | Menu (Right) */
+      .audio-toggle-btn {
+        top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+        left: 12px !important;
+        right: auto !important;
+        height: 36px !important;
+        max-width: calc(100vw - 88px) !important;
+        padding: 0 12px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.08em !important;
+        border-radius: 999px !important;
+        gap: 6px !important;
+        z-index: 2350 !important;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 31, 31, 0.3) !important;
+      }
+      .audio-toggle-btn .audio-btn-text {
+        font-size: 11px !important;
+        line-height: 1 !important;
+        display: inline-block !important;
+        height: auto !important;
+        width: auto !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .audio-toggle-btn .audio-eq-icon {
+        height: 12px !important;
+        width: 14px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .logo-3d {
+        top: calc(9px + env(safe-area-inset-top, 0px)) !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 42px !important;
+        height: 42px !important;
+        z-index: 2300 !important;
+        pointer-events: none !important;
+      }
+      .logo-3d img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+      }
+
+      .menu-2-bar {
+        top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+        right: 10px !important;
+        left: auto !important;
+        width: 44px !important;
+        height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 2350 !important;
+        pointer-events: auto !important;
+      }
+      .line-m {
+        width: 26px !important;
+        height: 2px !important;
+      }
+      .line-1 {
+        transform: translate(-50%, -5px) !important;
+      }
+      .line-2 {
+        transform: translate(-50%, 5px) !important;
+      }
+
+      /* Hide hamburger & logo behind modal close button when case study drawer is open */
+      body.sidebar-open .menu-2-bar,
+      body.sidebar-open .logo-3d {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+
+      /* Hide duplicate floating equalizer on mobile (header button already has equalizer) */
+      .sound-wave,
+      body > .sound-follow {
+        display: none !important;
+      }
+
+      /* Bottom ledger bar with safe-area padding & crisp readability */
+      .fixed-bar-ledger {
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        box-sizing: border-box !important;
+        font-size: 10px !important;
+        letter-spacing: 0.12em !important;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0)) !important;
+        z-index: 950 !important;
+      }
+      .fixed-bar-ledger .plus-rotate img {
+        width: 12px !important;
+        height: 12px !important;
+      }
+
+      /* Floating Let's Connect pill cleanly above bottom ledger */
+      .cta-connect {
+        right: 12px !important;
+        bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 6px 10px !important;
+        border-radius: 10px !important;
+        background: rgba(10, 10, 10, 0.88) !important;
+        z-index: 960 !important;
+      }
+      .cta-connect .icon {
+        width: 28px !important;
+        height: 28px !important;
+        margin-right: 8px !important;
+        border-radius: 6px !important;
+      }
+      .cta-connect .live {
+        font-size: 9.5px !important;
+        letter-spacing: 0.08em !important;
+      }
+      .cta-connect .live-2 {
+        font-size: 12px !important;
+      }
+      .cta-connect .dots {
+        width: 6px !important;
+        height: 6px !important;
+        position: static !important;
+        display: inline-block !important;
+      }
+
+      /* Hero Section Mobile Polish */
+      .hero-section-home {
+        height: 100vh !important;
+        height: 100svh !important;
+        min-height: 560px !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        background: linear-gradient(250deg, rgba(214, 4, 7, 0.9) 0%, rgba(0, 0, 0, 1) 100%);
+      }
+      .my-face-animate {
+        width: 100% !important;
+        height: 100% !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      .face-image {
+        width: 100% !important;
+        height: 92% !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        object-fit: cover !important;
+        object-position: center 22% !important;
+        transform: none !important;
+      }
+      .para-introduce-hero {
+        position: absolute !important;
+        bottom: calc(102px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 14px !important;
+        top: auto !important;
+        max-width: 56% !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        z-index: 180 !important;
+        color: #f5f5f5 !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95) !important;
+      }
+      .expertise-text {
+        position: absolute !important;
+        bottom: calc(102px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 14px !important;
+        top: auto !important;
+        max-width: 40% !important;
+        text-align: right !important;
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        z-index: 180 !important;
+        color: #f5f5f5 !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95) !important;
+      }
+      .scrolling-text {
+        height: 100% !important;
+      }
+      .scrolling-text .rail h4 {
+        font-size: clamp(38px, 12vw, 56px) !important;
+        line-height: 1.1 !important;
+      }
+
+      /* About Section readability & spacing */
+      .about-us {
+        height: auto !important;
+        min-height: 100svh !important;
+        width: 100% !important;
+        padding: 96px 20px 64px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        gap: 24px !important;
+        position: relative !important;
+        z-index: 200 !important;
+        overflow: hidden !important;
+      }
+      .about-us .intro-ab-section {
+        width: 100% !important;
+        height: auto !important;
+        position: static !important;
+      }
+      .about-us .cinematic-title {
+        font-size: clamp(42px, 12.5vw, 58px) !important;
+        line-height: 1.02 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        position: static !important;
+        color: #e61c1c !important;
+      }
+      .about-us .fonts-c {
+        font-size: clamp(54px, 16vw, 76px) !important;
+        letter-spacing: -0.02em !important;
+        line-height: 0.95 !important;
+      }
+      .about-us .about-us-pictures {
+        width: 100% !important;
+        height: auto !important;
+        position: static !important;
+      }
+      .about-us .cinematic-text {
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+        width: 100% !important;
+        color: #f0e4e4 !important;
+        margin: 0 !important;
+      }
+      .about-us .cinematic-text .space {
+        display: none !important;
+      }
+
+      /* Facts Section readability */
+      .facts-figure-container {
+        height: auto !important;
+        min-height: 100svh !important;
+        width: 100% !important;
+        padding: 80px 18px 60px !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+        position: relative !important;
+        z-index: 200 !important;
+      }
+      .facts-box {
+        height: auto !important;
+        width: 100% !important;
+        padding: 28px 0 !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        transform: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
+      }
+      .facts-box h1 {
+        font-size: clamp(52px, 16vw, 76px) !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+        color: #fff2f2 !important;
+      }
+      .facts-box p {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        color: #ffe2e2 !important;
+        font-weight: 400 !important;
+      }
+
+      /* Expertise Intro Header */
+      .box-section-ups {
+        height: auto !important;
+        min-height: 300px !important;
+        width: 100% !important;
+        position: relative !important;
+        z-index: 200 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+      }
+      .services-para {
+        width: 100% !important;
+        height: auto !important;
+        padding: 88px 20px 32px !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+      }
+      .services-para p,
+      .services-text {
+        padding-top: 0 !important;
+        text-align: center !important;
+        font-size: 16px !important;
+        line-height: 1.55 !important;
+        color: #f0e4e4 !important;
+        width: 100% !important;
+        max-width: 36ch !important;
+      }
+      .services-heading {
+        font-size: clamp(36px, 11vw, 54px) !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      .breaks {
+        transform: translate(0%) !important;
+        font-size: clamp(34px, 10.5vw, 52px) !important;
+      }
+      .services-project {
+        height: 100svh !important;
+        width: 100% !important;
+        position: relative !important;
+        z-index: 200 !important;
+        overflow: hidden !important;
+      }
+      .services-change-1 .word1 {
+        font-size: clamp(34px, 11vw, 52px) !important;
+      }
+      .expertise-set .points {
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+        text-align: center !important;
+        padding: 0 16px !important;
+      }
+      .heading-fall {
+        font-size: clamp(28px, 8.5vw, 42px) !important;
+        line-height: 1.15 !important;
+      }
+      .fall-para {
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+      }
+
+      /* Projects (Work) Section */
+      .container#work {
+        height: 100svh !important;
+        width: 100% !important;
+        position: relative !important;
+        z-index: 210 !important;
+        overflow: hidden !important;
+      }
+      .step {
+        width: 90vw !important;
+        left: 5vw !important;
+        height: 44svh !important;
+      }
+      .text-chnage-on-steps {
+        flex-direction: column !important;
+        gap: 6px !important;
+        padding: 0 18px !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        top: 13% !important;
+        transform: none !important;
+      }
+      .text-chnage-on-steps h1 {
+        font-size: clamp(24px, 7.5vw, 36px) !important;
+        padding-left: 0 !important;
+        margin: 0 !important;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95) !important;
+      }
+      .text-chnage-on-steps p {
+        font-size: 12.5px !important;
+        line-height: 1.45 !important;
+        margin: 0 !important;
+        max-width: 34ch !important;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95) !important;
+      }
+      .time-steps-slider {
+        bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 50% !important;
+        transform: translateX(50%) !important;
+        height: 76px !important;
+        width: 76px !important;
+      }
+      .time-steps-slider .circle-steps {
+        width: 72px !important;
+        height: 72px !important;
+      }
+      .time-steps-slider h1 {
+        font-size: 20px !important;
+      }
+
+      /* Creative Direction & Approach (.step-of-work) - zero overflow, zero overlap */
+      .step-of-work {
+        height: auto !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+        padding: 96px 18px 72px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 24px !important;
+        position: relative !important;
+        z-index: 200 !important;
+        background: #000 !important;
+        overflow: hidden !important;
+      }
+      .step-of-work img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        opacity: 0.16 !important;
+        top: 0 !important;
+        left: 0 !important;
+        pointer-events: none !important;
+      }
+      .step-of-work .heading-of-step-work {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+        order: 1;
+        mix-blend-mode: normal !important;
+      }
+      .step-of-work .heading-of-step-work h1 {
+        font-size: clamp(26px, 7.2vw, 38px) !important;
+        line-height: 1.2 !important;
+        color: #f5f5f5 !important;
+        mix-blend-mode: normal !important;
+        margin: 0 !important;
+      }
+      .step-of-work .para-for-stepss {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+        order: 2;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: #e0d6d6 !important;
+        text-align: left !important;
+      }
+      .step-of-work .boxes-for-step {
+        position: relative !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        width: 100% !important;
+        height: auto !important;
+        order: 3;
+      }
+      .boxes-for-step .box-step-main,
+      .boxes-for-step .box-step-main:nth-child(1),
+      .boxes-for-step .box-step-main:nth-child(2),
+      .boxes-for-step .box-step-main:nth-child(3),
+      .boxes-for-step .box-step-main:nth-child(4) {
+        position: relative !important;
+        left: 0 !important;
+        right: auto !important;
+        top: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        text-align: left !important;
+        padding: 18px 16px !important;
+        box-sizing: border-box !important;
+        border: 1px solid rgba(255, 31, 31, 0.3) !important;
+        border-radius: 12px !important;
+        background: rgba(15, 0, 0, 0.65) !important;
+      }
+      .boxes-for-step .box-step-main h1 {
+        font-size: 28px !important;
+        line-height: 1.15 !important;
+        color: #ff2b2b !important;
+        margin: 0 0 8px !important;
+      }
+      .boxes-for-step .box-step-main p {
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+        color: #e6e0e0 !important;
+        margin: 0 !important;
+      }
+
+      /* Visual Journal / Blog Section - static heading, zero overflow, zero clipping */
+      .blog-section {
+        height: auto !important;
+        min-height: 100svh !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+        padding: 96px 16px 80px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        z-index: 200 !important;
+      }
+      .blogs-main-headings {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 0 28px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+      }
+      .blog-heading {
+        font-size: clamp(34px, 10vw, 48px) !important;
+        width: 100% !important;
+        margin: 0 !important;
+        line-height: 1.05 !important;
+        color: #e61c1c !important;
+        text-align: left !important;
+      }
+      .blog-para,
+      .points-blogs {
+        width: 100% !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: #e2d4d4 !important;
+        text-align: left !important;
+      }
+      .blog-section .cards-blogs {
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 24px !important;
+      }
+      .blog-section .cards-blogs .card-1,
+      .blog-section .cards-blogs .card-1:nth-child(2) {
+        width: 100% !important;
+        transform: none !important;
+        margin-bottom: 0 !important;
+      }
+      .blog-section .cards-blogs .card-1 .image-blog {
+        height: 220px !important;
+        border-radius: 12px !important;
+        filter: brightness(0.9) !important;
+      }
+      .blog-section .cards-blogs .card-1 p {
+        font-size: 16px !important;
+        color: #f5f5f5 !important;
+        margin: 12px 0 0 !important;
+        text-align: left !important;
+        width: 100% !important;
+      }
+
+      /* Split panels stacked cleanly top/bottom on mobile (slides apart to reveal 3D boards!) */
+      .regonizations {
+        height: 100svh !important;
+        width: 100% !important;
+        z-index: 200 !important;
+        overflow: hidden !important;
+      }
+      .regonizations .split-panel {
+        width: 100% !important;
+        height: 50% !important;
+        left: 0 !important;
+        right: auto !important;
+        padding: 20px 18px !important;
+      }
+      .regonizations .split-panel-left {
+        top: 0 !important;
+        border-bottom: 1px solid rgba(255, 31, 31, 0.28) !important;
+      }
+      .regonizations .split-panel-right {
+        top: 50% !important;
+      }
+      .regonizations .split-content h2 {
+        font-size: clamp(30px, 9.5vw, 44px) !important;
+        line-height: 1 !important;
+      }
+      .regonizations .split-panel-left p,
+      .regonizations .split-panel-right p {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        width: 100% !important;
+        margin-top: 12px !important;
+      }
+
+      /* Contact CTA Section */
+      .before-footer-cta {
+        height: 100svh !important;
+        min-height: 560px !important;
+        width: 100% !important;
+        padding: 80px 18px 90px !important;
+        box-sizing: border-box !important;
+        gap: 44px !important;
+        z-index: 210 !important;
+        overflow: hidden !important;
+      }
+      .before-footer-cta .cta-title {
+        font-size: clamp(28px, 8.5vw, 42px) !important;
+        line-height: 1.15 !important;
+        margin: 0 !important;
+        word-break: break-word !important;
+      }
+      .before-footer-cta .cta-title .fonts {
+        font-size: clamp(42px, 12.5vw, 62px) !important;
+        display: block !important;
+        margin-top: 8px !important;
+      }
+      .before-footer-cta .cta-footer {
+        font-size: 18px !important;
+        min-width: 164px !important;
+        min-height: 164px !important;
+        padding: 18px !important;
+        display: inline-flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      .before-footer-cta .cta-footer .ring-circle img {
+        scale: 3.4 !important;
+      }
+
+      /* Footer Section */
+      .footer-hit {
+        height: 100svh !important;
+        width: 100% !important;
+        overflow: hidden !important;
+      }
+      .footer-hit .scrolling-text .rail h4 {
+        font-size: clamp(38px, 12vw, 56px) !important;
+      }
+
+      /* Modals & Drawers - full viewport + ALWAYS visible touch-friendly close buttons */
+      .case-study-side-bar {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 70px 16px 48px !important;
+      }
+      .case-study-side-bar .sidebar-h1 {
+        font-size: 26px !important;
+        line-height: 1.2 !important;
+      }
+      .case-study-side-bar .sidebar-p,
+      .case-study-side-bar .sidebar-date,
+      .case-study-side-bar .role-list li,
+      .case-study-side-bar .project-tags span {
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+      }
+      .case-study-side-bar .section-heading span {
+        font-size: 13px !important;
+      }
+      .case-study-side-bar .gallery-section h3 {
+        font-size: 20px !important;
+      }
+      .case-study-side-bar .image-bg-hero,
+      .case-study-side-bar .image-hero-side,
+      .case-study-side-bar img {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .close-sidebar,
+      .close-sidebar-blog,
+      .close-sidebar-contact {
+        position: fixed !important;
+        top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+        right: 14px !important;
+        left: auto !important;
+        width: 44px !important;
+        height: 44px !important;
+        opacity: 1 !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(15, 15, 15, 0.9) !important;
+        border: 1px solid rgba(255, 31, 31, 0.65) !important;
+        border-radius: 50% !important;
+        z-index: 999999 !important;
+        pointer-events: auto !important;
+      }
+      .close-sidebar svg,
+      .close-sidebar-blog svg,
+      .close-sidebar-contact svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+
+      /* Contact Us Modal containment */
+      .modal-contact-us {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 72px 18px 48px !important;
+      }
+      .modal-contact-us h1 {
+        font-size: 32px !important;
+      }
+      .modal-contact-us input,
+      .modal-contact-us textarea,
+      .modal-contact-us .cta-submit {
+        font-size: 16px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+      }
+
+      /* Blog Modal containment */
+      .modal-blogs {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        left: 0 !important;
+        top: 0 !important;
+        flex-direction: column !important;
+        padding: 72px 18px 40px !important;
+        gap: 20px !important;
+      }
+      .modal-blogs .content-blogs,
+      .modal-blogs .image-blog {
+        width: 100% !important;
+        height: auto !important;
+      }
+      .modal-blogs .content-blogs h1 {
+        font-size: 26px !important;
+        line-height: 1.2 !important;
+      }
+      .modal-blogs .content-blogs p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+      }
+      .modal-blogs .Date-blog,
+      .modal-blogs .by-who {
+        font-size: 12px !important;
+      }
+
+      /* Fullscreen Nav Menu */
+      .menu-navigate-scroll {
+        left: 7% !important;
+        top: 14% !important;
+      }
+      .menu-navigate-scroll a {
+        font-size: clamp(34px, 10.5vw, 50px) !important;
+        line-height: 1.25 !important;
+        margin-top: 0 !important;
+      }
+      .bottom-contact-ctas {
+        font-size: 12px !important;
+        padding: 0 7% calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .bottom-contact-ctas p,
+      .bottom-contact-ctas a {
+        font-size: 12px !important;
+      }
     }
   </style>
 </head>
@@ -840,161 +1758,228 @@
 
   <!-- Audio Control & Modal Audio System -->
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const audioBtn = document.getElementById("audioToggleBtn");
+    (function() {
       const bgAudio = document.getElementById("bgMusic");
       const modalAudio = document.getElementById("modalAudio");
+      const audioBtn = document.getElementById("audioToggleBtn");
       const soundWave = document.querySelector(".sound-wave");
 
-      let wasBgPlayingBeforeModal = false;
       let isModalActive = false;
+      let wasBgPlayingBeforeModal = false;
+      window.__isModalActive = false;
 
-      function updateAudioUI(isPlaying) {
-        if (!audioBtn) return;
-        if (isPlaying) {
-          audioBtn.classList.add("is-playing");
+      window.AudioManager = {
+        get isModalActive() { return isModalActive; },
+        set isModalActive(val) { isModalActive = !!val; window.__isModalActive = !!val; },
+        get wasBgPlayingBeforeModal() { return wasBgPlayingBeforeModal; },
+        set wasBgPlayingBeforeModal(val) { wasBgPlayingBeforeModal = !!val; },
+
+        updateUI(isPlaying) {
+          if (!audioBtn) return;
           const textEl = audioBtn.querySelector(".audio-btn-text");
-          if (textEl) textEl.textContent = "SOUND: ON";
-          if (soundWave) {
-            soundWave.classList.remove("off");
-            soundWave.classList.add("on");
+          if (isPlaying) {
+            audioBtn.classList.add("is-playing");
+            if (textEl) {
+              textEl.textContent = isModalActive ? "RUNNING UP THAT HILL" : "SOUND: ON";
+            }
+            if (soundWave) {
+              soundWave.classList.remove("off");
+              soundWave.classList.add("on");
+            }
+          } else {
+            audioBtn.classList.remove("is-playing");
+            if (textEl) textEl.textContent = "SOUND: OFF";
+            if (soundWave) {
+              soundWave.classList.remove("on");
+              soundWave.classList.add("off");
+            }
           }
-        } else {
-          audioBtn.classList.remove("is-playing");
-          const textEl = audioBtn.querySelector(".audio-btn-text");
-          if (textEl) textEl.textContent = "SOUND: OFF";
-          if (soundWave) {
-            soundWave.classList.remove("on");
-            soundWave.classList.add("off");
+        },
+
+        playBg(force = false) {
+          if (isModalActive && !force) {
+            wasBgPlayingBeforeModal = true;
+            return;
+          }
+          // Strict mutual exclusion: silence modal audio
+          if (modalAudio && !modalAudio.paused) {
+            modalAudio.pause();
+            modalAudio.currentTime = 0;
+          }
+          if (window.__playBgFromJs) {
+            window.__playBgFromJs();
+          } else if (bgAudio) {
+            bgAudio.volume = 0.5;
+            bgAudio.play().then(() => this.updateUI(true)).catch(() => {});
+          }
+          this.updateUI(true);
+        },
+
+        pauseBg() {
+          if (window.__pauseBgFromJs) {
+            window.__pauseBgFromJs();
+          } else if (bgAudio) {
+            bgAudio.pause();
+          }
+          this.updateUI(false);
+        },
+
+        playModal() {
+          isModalActive = true;
+          window.__isModalActive = true;
+
+          // Record if background music was playing
+          if (bgAudio && !bgAudio.paused) {
+            wasBgPlayingBeforeModal = true;
+          }
+
+          // Hard kill bgAudio and all its GSAP tweens
+          if (window.__killBgTweens) {
+            window.__killBgTweens();
+          }
+          if (bgAudio) {
+            bgAudio.pause();
+          }
+
+          if (modalAudio) {
+            modalAudio.currentTime = 0;
+            modalAudio.volume = 0.85;
+            const p = modalAudio.play();
+            if (p !== undefined) {
+              p.then(() => this.updateUI(true)).catch(err => {
+                console.warn("Modal audio deferred:", err);
+              });
+            }
+          }
+          this.updateUI(true);
+        },
+
+        stopModal() {
+          isModalActive = false;
+          window.__isModalActive = false;
+
+          if (modalAudio) {
+            modalAudio.pause();
+            modalAudio.currentTime = 0;
+          }
+
+          // Resume bg music ONLY if it was playing beforehand
+          if (wasBgPlayingBeforeModal) {
+            wasBgPlayingBeforeModal = false;
+            this.playBg(true);
+          } else {
+            this.updateUI(false);
+          }
+        },
+
+        toggleAudio() {
+          if (isModalActive) {
+            if (modalAudio && !modalAudio.paused) {
+              modalAudio.pause();
+              this.updateUI(false);
+            } else if (modalAudio) {
+              if (bgAudio && !bgAudio.paused) bgAudio.pause();
+              modalAudio.play().then(() => this.updateUI(true)).catch(() => {});
+            }
+          } else {
+            if (bgAudio && !bgAudio.paused) {
+              this.pauseBg();
+            } else {
+              this.playBg(true);
+            }
           }
         }
-      }
+      };
 
+      // Global compatibility hooks for index-BXnpqJiu.js
       window.__playModalAudio = function() {
-        isModalActive = true;
-        if (bgAudio && !bgAudio.paused) {
-          wasBgPlayingBeforeModal = true;
-          bgAudio.pause();
-        }
-        if (modalAudio) {
-          modalAudio.currentTime = 0;
-          modalAudio.volume = 0.85;
-          const p = modalAudio.play();
-          if (p !== undefined) {
-            p.then(() => updateAudioUI(true)).catch(err => {
-              console.warn("Modal audio play deferred:", err);
-            });
-          }
-        }
+        window.AudioManager.playModal();
+      };
+      window.__stopModalAudio = function() {
+        window.AudioManager.stopModal();
       };
 
-      window.__stopModalAudio = function() {
-        isModalActive = false;
-        if (modalAudio) {
-          modalAudio.pause();
-          modalAudio.currentTime = 0;
-        }
-        if (wasBgPlayingBeforeModal && bgAudio) {
-          wasBgPlayingBeforeModal = false;
-          bgAudio.volume = 0.75;
-          const p = bgAudio.play();
-          if (p !== undefined) {
-            p.then(() => updateAudioUI(true)).catch(() => {});
+      // Strict Audio Element Event Listeners (hardware level exclusion)
+      if (bgAudio) {
+        bgAudio.addEventListener("play", () => {
+          if (isModalActive || (modalAudio && !modalAudio.paused)) {
+            bgAudio.pause();
+            if (window.__killBgTweens) window.__killBgTweens();
           }
-        } else {
-          if (!bgAudio || bgAudio.paused) {
-            updateAudioUI(false);
+        });
+      }
+      if (modalAudio) {
+        modalAudio.addEventListener("play", () => {
+          if (bgAudio && !bgAudio.paused) {
+            wasBgPlayingBeforeModal = true;
+            bgAudio.pause();
+            if (window.__killBgTweens) window.__killBgTweens();
           }
-        }
-      };
+        });
+      }
 
       if (audioBtn) {
         audioBtn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-
-          if (isModalActive && modalAudio) {
-            if (modalAudio.paused) {
-              modalAudio.play().then(() => updateAudioUI(true)).catch(() => {});
-            } else {
-              modalAudio.pause();
-              updateAudioUI(false);
-            }
-          } else if (bgAudio) {
-            if (bgAudio.paused) {
-              bgAudio.volume = 0.75;
-              const playPromise = bgAudio.play();
-              if (playPromise !== undefined) {
-                playPromise.then(() => {
-                  updateAudioUI(true);
-                }).catch(err => {
-                  console.warn("Audio autoplay blocked, unlocking audio:", err);
-                  bgAudio.muted = false;
-                  bgAudio.play().then(() => updateAudioUI(true)).catch(e => console.error("Audio error:", e));
-                });
-              }
-            } else {
-              bgAudio.pause();
-              updateAudioUI(false);
-            }
-          }
+          window.AudioManager.toggleAudio();
         });
       }
 
-      // Synchronize when audio state changes
-      if (bgAudio) {
-        bgAudio.addEventListener("play", () => { if (!isModalActive) updateAudioUI(true); });
-        bgAudio.addEventListener("pause", () => { if (!isModalActive) updateAudioUI(false); });
-      }
-      if (modalAudio) {
-        modalAudio.addEventListener("play", () => updateAudioUI(true));
-        modalAudio.addEventListener("pause", () => {
-          if (isModalActive && (!bgAudio || bgAudio.paused)) updateAudioUI(false);
-        });
-      }
-
-      // Click to activate experience immediately on loading screen
-      const preloader = document.querySelector('.site-pre-loader');
-      function activateExperience() {
+      // Preloader Click
+      window.activateExperience = function() {
         if (window.__dismissLoader) {
           window.__dismissLoader(true);
         }
-        if (bgAudio && bgAudio.paused && !isModalActive) {
-          bgAudio.volume = 0.75;
-          const p = bgAudio.play();
-          if (p !== undefined) {
-            p.then(() => updateAudioUI(true)).catch(() => {
-              bgAudio.muted = false;
-              bgAudio.play().then(() => updateAudioUI(true)).catch(() => {});
-            });
-          }
+        if (!isModalActive) {
+          window.AudioManager.playBg();
         }
-      }
+      };
 
+      const preloader = document.querySelector('.site-pre-loader');
       if (preloader) {
-        preloader.addEventListener('click', activateExperience);
+        preloader.addEventListener('click', window.activateExperience);
+        preloader.addEventListener('touchend', window.activateExperience);
       }
-      document.addEventListener('click', function onFirstDocClick() {
-        const pl = document.querySelector('.site-pre-loader');
-        if (pl && pl.style.display !== 'none' && getComputedStyle(pl).opacity !== '0') {
-          activateExperience();
-        }
-      }, { once: true });
 
-      // Escape key to close any modal
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          const closeSidebar = document.querySelector(".case-study-side-bar .close-sidebar");
-          const closeBlog = document.querySelector(".close-sidebar-blog");
-          if (document.body.classList.contains("sidebar-open") && closeSidebar) {
-            closeSidebar.click();
-          }
-          if (closeBlog) {
-            closeBlog.click();
-          }
+      // Close modal on Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isModalActive) {
+          const closeBtn = document.querySelector(".btn-close-slider, .btn-close-case-study, .modal-blogs .close-btn, .case-study-side-bar .close-sidebar");
+          if (closeBtn) closeBtn.click();
+          else window.AudioManager.stopModal();
         }
       });
-    });
+
+      // Hard failsafe: guarantee preloader never permanently traps mobile/desktop users
+      // even if WebGL, a font, or an animation script stalls or fails
+      const __isMobFail = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+      setTimeout(() => {
+        const loader = document.querySelector(".site-pre-loader");
+        if (loader && getComputedStyle(loader).display !== "none") {
+          loader.style.opacity = "0";
+          loader.style.visibility = "hidden";
+          loader.style.pointerEvents = "none";
+          loader.style.display = "none";
+        }
+        const lc = document.getElementById("loader-canvas");
+        if (lc) lc.style.display = "none";
+        const menu = document.querySelector(".menu-2-bar");
+        if (menu && parseFloat(getComputedStyle(menu).opacity) < 0.5) {
+          menu.style.opacity = "1";
+          menu.style.pointerEvents = "auto";
+        }
+        const logo = document.querySelector(".logo-3d");
+        if (logo && parseFloat(getComputedStyle(logo).opacity) < 0.5) {
+          logo.style.opacity = "1";
+        }
+        const cta = document.querySelector(".cta-connect");
+        if (cta && parseFloat(getComputedStyle(cta).opacity) < 0.5) {
+          cta.style.opacity = "1";
+        }
+        if (window.__startLenis) window.__startLenis();
+      }, __isMobFail ? 3500 : 7000);
+    })();
   </script>
 
 </body>
